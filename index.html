@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나의 교사 리포트</title>
-<meta name="claude:search" content="교사가 자기 자신을 기록하고 분석하는 개인 대시보드 앱. 매일 컨디션·스트레스·수면·근무시간을 체크인하고, 월별 수입·지출·저축과 연수·독서 같은 성장 활동을 기록하면 추세 그래프와 신호를 보여준다. AI 상담 탭에서 기록을 바탕으로 코칭을 받는다. 지하철 노선도처럼 색깔 노선으로 구분된 탭 구성.">
+<meta name="claude:search" content="교사가 자기 자신을 기록하고 분석하는 개인 대시보드 앱. 매일 컨디션·스트레스·수면·근무시간을 체크인하고, 월별 수입·지출·저축과 연수·독서 같은 성장 활동을 기록하면 추세 그래프와 신호를 보여준다. 기록은 기기에만 저장되고 백업 파일로 옮길 수 있다. 상담 탭에서 요약을 복사해 AI에 붙여넣거나 자신의 Gemini API 키로 코칭을 받는다. 지하철 노선도처럼 색깔 노선으로 구분된 탭 구성.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ body.isdemo .demo{display:block}
   <div class="top"><span class="brand">나의 교사 리포트</span><span class="small" id="today"></span></div>
   <h1 id="finding">기록을 불러오는 중…</h1>
   <div class="mute" id="sub"></div>
-  <div class="demo">지금 보이는 건 예시 데이터예요. 오늘 첫 체크인을 저장하면 내 기록으로 바뀝니다.</div>
+  <div class="demo">지금 보이는 건 예시 데이터예요. 오늘 첫 체크인을 저장하면 내 기록으로 바뀌어요. 기록은 이 기기에만 저장돼요.</div>
   <div class="kpis" id="kpis"></div>
   <svg id="chart" role="img" aria-label="최근 30일 컨디션 점수 추세"></svg>
   <div id="status"></div>
@@ -198,11 +198,41 @@ textarea{min-height:70px;resize:vertical}
 
 <section class="view" id="v-coach">
   <h2>나를 위한 상담</h2>
-  <div class="mute">컨디션·업무·성장·돈 기록을 한꺼번에 읽고 이야기해줘요. 대화는 저장되지 않아요.</div>
+  <div class="grid2">
+    <div class="card" style="--c:var(--ink)">
+      <h3>방법 1. 요약 복사해서 AI에 붙여넣기</h3>
+      <div class="mute" style="margin-top:6px">최근 기록 요약과 상담 요청 문장을 한 번에 복사해요. Claude나 Gemini 채팅에 붙여넣으면 돼요. 비용이 들지 않아요.</div>
+      <button class="btn" type="button" id="copySum">상담용 요약 복사</button>
+      <textarea id="sumBox" readonly style="display:none;margin-top:10px;min-height:120px" aria-label="상담용 요약"></textarea>
+    </div>
+    <div class="card" style="--c:var(--blue)">
+      <h3>방법 2. 내 Gemini API 키로 앱에서 바로 상담</h3>
+      <div class="mute" style="margin-top:6px">키는 이 기기에만 저장돼요. 기록 요약이 Google Gemini로 전송되고, 사용량에 따라 요금이 생길 수 있어요.</div>
+      <label for="gemKey">Gemini API 키</label>
+      <input type="password" id="gemKey" autocomplete="off" placeholder="aistudio.google.com에서 발급">
+      <label for="gemModel">모델</label>
+      <select id="gemModel"><option value="">키 저장 후 불러와요</option></select>
+      <div class="row2"><button class="btn ghost" type="button" id="gemSave">키 저장·모델 불러오기</button><button class="btn ghost" type="button" id="gemClear">키 지우기</button></div>
+      <div class="small" id="gemStatus" style="margin-top:8px"></div>
+    </div>
+  </div>
   <div class="chips" id="chips"></div>
   <div class="chat" id="chat"></div>
   <form class="ask" id="fAsk"><input type="text" id="askIn" placeholder="요즘 고민을 적어보세요" autocomplete="off"><button class="btn" type="submit">보내기</button></form>
-  <div class="small" id="coachNote" style="margin-top:10px">이 상담은 코칭용이에요. 많이 지치거나 힘든 마음이 계속되면 시·도교육청 교원치유지원센터나 전문가와 꼭 이야기해보세요.</div>
+  <div class="small" style="margin-top:10px">이 상담은 코칭용이에요. 많이 지치거나 힘든 마음이 계속되면 시·도교육청 교원치유지원센터나 전문가와 꼭 이야기해보세요.</div>
+</section>
+
+<section style="margin-top:40px;border-top:1px solid var(--line);padding-top:20px">
+  <h2>내 데이터</h2>
+  <div class="mute">모든 기록은 이 기기, 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 백업해두세요.</div>
+  <div class="row2">
+    <button class="btn ghost" type="button" id="bkDown">백업 파일 저장</button>
+    <button class="btn ghost" type="button" id="bkCopy">백업 내용 복사</button>
+  </div>
+  <label for="bkFile">백업 파일 불러오기</label><input type="file" id="bkFile" accept=".json,application/json">
+  <label for="bkPaste">또는 백업 내용 붙여넣기</label><textarea id="bkPaste" placeholder='{"checkins":[...]}'></textarea>
+  <button class="btn ghost" type="button" id="bkLoad">붙여넣은 내용 불러오기</button>
+  <div class="small" id="bkStatus" style="margin-top:8px"></div>
 </section>
 
 </main>
@@ -223,7 +253,7 @@ const CATS=[['수업 개선','var(--blue)'],['연수·자격','var(--green)'],['
 const catColor=c=>(CATS.find(x=>x[0]===c)||CATS[4])[1];
 const TABS=[['today','오늘','var(--red)'],['trend','추세','var(--blue)'],['money','돈','var(--amber)'],['growth','성장','var(--green)'],['coach','상담','var(--ink)']];
 
-let S={checkins:[],money:[],growth:[]}, demo=true, db=null, uid=null, mode='loading', prefilled=false;
+let S={checkins:[],money:[],growth:[]}, demo=true, mode='loading', prefilled=false;
 
 /* ---------- sample data (never saved) ---------- */
 const D=(()=>{let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const c=[],m=[],g=[];
@@ -343,22 +373,14 @@ $('#cDate').value=TODAY;$('#gDate').value=TODAY;
 $('#today').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
 new ResizeObserver(drawChart).observe($('#chart'));
 
-/* ---------- storage ---------- */
-const LS='teacherme.v1';
-function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v)S=v}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-const P={checkins:()=>'data/users/'+uid,money:()=>'data/users/'+uid+'/lists/money',growth:()=>'data/users/'+uid+'/lists/growth'};
+/* ---------- storage: this device only ---------- */
+const LS='teacherme.v1',KEYLS='teacherme.gemini',MODLS='teacherme.gemmodel';
+function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object')S={checkins:v.checkins||[],money:v.money||[],growth:v.growth||[]}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch(e){setStatus('이 브라우저에서는 저장이 막혀 있어요');return false}}
 function setStatus(t){$('#status').textContent=t}
 function refreshDemo(){demo=!(S.checkins.length||S.money.length||S.growth.length)}
-
-async function put(kind,id,obj){
-  if(mode==='db'){try{await db.doc(P[kind]()+'/'+id).set(obj);setStatus('저장했어요 ✓')}catch(e){setStatus('저장 실패: '+(e.message||e))}}
-  else{const arr=S[kind],i=arr.findIndex(x=>x.id===id);obj={...obj,id};i>=0?arr[i]=obj:arr.push(obj);lsSave();refreshDemo();render();setStatus('이 기기에 저장했어요 ✓')}
-}
-async function del(kind,id){
-  if(mode==='db'){try{await db.doc(P[kind]()+'/'+id).delete()}catch(e){setStatus('삭제 실패')}}
-  else{S[kind]=S[kind].filter(x=>x.id!==id);lsSave();refreshDemo();render()}
-}
+function put(kind,id,obj){const arr=S[kind],i=arr.findIndex(x=>x.id===id);obj={...obj,id};i>=0?arr[i]=obj:arr.push(obj);if(lsSave())setStatus('이 기기에 저장했어요 ✓');refreshDemo();render()}
+function del(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);lsSave();refreshDemo();render()}
 
 $('#fCheck').addEventListener('submit',e=>{e.preventDefault();const d=$('#cDate').value||TODAY;
   put('checkins','c-'+d,{date:d,energy:+$('#cEnergy').value,mood:+$('#cMood').value,stress:+$('#cStress').value,teach:+$('#cTeach').value,sleep:+$('#cSleep').value||0,hours:+$('#cHours').value||0,note:$('#cNote').value.trim().slice(0,300),ts:Date.now()});
@@ -367,48 +389,82 @@ $('#fMoney').addEventListener('submit',e=>{e.preventDefault();const m=$('#mMonth
   put('money',m,{month:m,income:+$('#mIncome').value||0,fixed:+$('#mFixed').value||0,variable:+$('#mVar').value||0,saving:+$('#mSave').value||0,goal:+$('#mGoal').value||0,ts:Date.now()})});
 $('#mMonth').addEventListener('change',()=>{const m=S.money.find(x=>x.month===$('#mMonth').value);if(m){$('#mIncome').value=m.income;$('#mFixed').value=m.fixed;$('#mVar').value=m.variable;$('#mSave').value=m.saving;$('#mGoal').value=m.goal}});
 $('#fGrowth').addEventListener('submit',e=>{e.preventDefault();const t=$('#gTitle').value.trim();if(!t){$('#gTitle').focus();return}
-  const id='g'+Date.now();put('growth',id,{date:$('#gDate').value||TODAY,cat:$('#gCat').value,title:t.slice(0,120),hours:+$('#gHours').value||0,note:$('#gNote').value.trim().slice(0,400),ts:Date.now()});
+  put('growth','g'+Date.now(),{date:$('#gDate').value||TODAY,cat:$('#gCat').value,title:t.slice(0,120),hours:+$('#gHours').value||0,note:$('#gNote').value.trim().slice(0,400),ts:Date.now()});
   $('#gTitle').value='';$('#gNote').value=''});
 $('#growthList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del('growth',b.dataset.del)});
 
+/* ---------- backup ---------- */
+const bk=t=>$('#bkStatus').textContent=t;
+const backupText=()=>JSON.stringify({app:'teacher-report',version:1,exported:new Date().toISOString(),...S},null,1);
+$('#bkDown').addEventListener('click',async()=>{const fn='teacher-report-backup-'+TODAY+'.json';
+  let dl=null;try{dl=self.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null}catch(e){}
+  if(dl){try{await dl.save({filename:fn,data:backupText()});bk('백업 파일을 저장했어요.')}catch(e){bk('저장이 취소됐어요. "백업 내용 복사"도 쓸 수 있어요.')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='teacher-report-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();bk('백업 파일을 저장했어요. 다운로드가 안 되면 "백업 내용 복사"를 쓰세요.')}catch(e){bk('여기서는 파일 저장이 막혀 있어요. "백업 내용 복사"를 쓰세요.')}});
+$('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());bk('복사했어요. 메모 앱 등에 붙여넣어 보관하세요.')}catch(e){$('#bkPaste').value=backupText();bk('자동 복사가 막혀서 아래 칸에 넣어뒀어요. 직접 복사하세요.')}});
+function importText(txt){try{const v=JSON.parse(txt);if(!v||!Array.isArray(v.checkins))throw 0;
+  const merge=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));(b||[]).forEach(x=>x&&x.id&&m.set(String(x.id),x));return [...m.values()]};
+  S={checkins:merge(S.checkins,v.checkins),money:merge(S.money,v.money),growth:merge(S.growth,v.growth)};lsSave();refreshDemo();prefilled=false;render();
+  bk(`불러왔어요: 체크인 ${S.checkins.length}개, 돈 ${S.money.length}개월, 성장 ${S.growth.length}개`)}catch(e){bk('백업 형식이 아니에요. 이 앱에서 만든 백업인지 확인해주세요.')}}
+$('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(importText);e.target.value=''});
+$('#bkLoad').addEventListener('click',()=>{const t=$('#bkPaste').value.trim();if(t)importText(t)});
+
 /* ---------- coach ---------- */
-let sample=null,history=[],busy=false;
 const CHIPS=['이번 주 나 어때?','요즘 번아웃 신호가 있어?','돈 관리 잘하고 있어?','내년에 뭘 키우면 좋을까?','방학 계획 같이 세워줘'];
 $('#chips').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
 function context(){const d=data(),s=sorted().slice(-30).map(c=>({날짜:c.date,컨디션:score(c),에너지:c.energy,기분:c.mood,스트레스:c.stress,수업만족:c.teach,수면:c.sleep,근무:c.hours,메모:c.note||undefined}));
   const m=[...d.money].sort((a,b)=>a.month<b.month?-1:1).slice(-6).map(x=>({월:x.month,수입:x.income,고정지출:x.fixed,생활비:x.variable,저축:x.saving,목표:x.goal}));
   const g=[...d.growth].sort((a,b)=>a.date<b.date?1:-1).slice(0,20).map(x=>({날짜:x.date,분야:x.cat,내용:x.title,시간:x.hours,배운점:x.note||undefined}));
   return `오늘은 ${TODAY}.\n[일일 체크인, 1~10점, 컨디션은 0~100]\n${JSON.stringify(s)}\n[월별 돈, 단위 만원]\n${JSON.stringify(m)}\n[성장 기록]\n${JSON.stringify(g)}`}
-const INSTR=`너는 한국 학교 교사 한 사람을 위한 개인 코치이자 상담자야. 따뜻하지만 솔직하게, 반말 말고 부드러운 존댓말로 말해.
+const INSTR=`너는 한국 학교 교사 한 사람을 위한 개인 코치이자 상담자야. 따뜻하지만 솔직하게, 부드러운 존댓말로 말해.
 아래는 교사 본인이 직접 기록한 데이터야. 컨디션(웰빙), 업무 부담, 교사로서의 성장, 돈 관리 네 관점에서 보고, 반드시 기록 속 구체적인 숫자와 날짜를 근거로 말해. 데이터에 없는 건 추측하지 말고 물어봐.
 학교 현장의 리듬(학기 초, 시험, 생기부 마감, 방학)을 고려해.
 돈은 예산·저축 습관 수준의 일반적인 이야기만 하고, 특정 금융상품이나 종목은 추천하지 마.
 소진이나 우울 신호가 강해 보이면 혼자 버티지 말라고 부드럽게 말하고, 시·도교육청 교원치유지원센터 같은 전문 도움을 권해.
 마크다운 기호(#, **) 없이 짧은 문단과 '- ' 목록만 써. 길이는 300~600자. 마지막에 이번 주에 해볼 작은 행동 1~2개로 마무리해.`;
+const sysText=()=>INSTR+(demo?'\n(지금은 예시 데이터야. 그 점을 한 문장으로 언급해.)':'')+'\n\n'+context();
+
+$('#copySum').addEventListener('click',async()=>{const t=sysText()+'\n\n질문: 이번 주 나 어때? 위 기록을 보고 상담해줘.';
+  try{await navigator.clipboard.writeText(t);$('#copySum').textContent='복사했어요 ✓ AI 채팅에 붙여넣으세요';setTimeout(()=>$('#copySum').textContent='상담용 요약 복사',3000)}
+  catch(e){const b=$('#sumBox');b.style.display='block';b.value=t;b.select();$('#copySum').textContent='아래 내용을 직접 복사하세요'}});
+
+let gemKey='',gemModel='',history=[],busy=false;
+try{gemKey=localStorage.getItem(KEYLS)||'';gemModel=localStorage.getItem(MODLS)||''}catch(e){}
+const gs=t=>$('#gemStatus').textContent=t;
+const GURL='https://generativelanguage.googleapis.com/v1beta/';
+async function loadModels(){
+  if(!gemKey){gs('키를 입력해주세요');return}
+  gs('모델 목록을 불러오는 중…');
+  try{const r=await fetch(GURL+'models?pageSize=200',{headers:{'x-goog-api-key':gemKey}});const j=await r.json();
+    if(!r.ok)throw new Error(j.error?.message||r.status);
+    const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)&&!/(embed|image|tts|audio|live|vision)/i.test(m.name)).map(m=>({id:m.name.replace('models/',''),label:m.displayName||m.name}));
+    if(!ms.length)throw new Error('쓸 수 있는 모델이 없어요');
+    const pick=ms.find(m=>m.id===gemModel)||ms.find(m=>/flash/.test(m.id)&&!/(lite|preview|exp)/.test(m.id))||ms[0];
+    $('#gemModel').innerHTML=ms.map(m=>`<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');$('#gemModel').value=pick.id;gemModel=pick.id;
+    try{localStorage.setItem(MODLS,gemModel)}catch(e){}
+    gs('연결됐어요 ✓ 아래에서 바로 상담할 수 있어요');
+  }catch(e){gs(/Failed to fetch|NetworkError|Load failed/i.test(e.message)?'여기서는 외부 연결이 막혀 있어요. GitHub Pages 주소나 내려받은 파일로 열어주세요.':'연결 실패: '+e.message)}}
+$('#gemSave').addEventListener('click',()=>{const v=$('#gemKey').value.trim();if(v){gemKey=v;try{localStorage.setItem(KEYLS,v)}catch(e){}}$('#gemKey').value='';loadModels()});
+$('#gemClear').addEventListener('click',()=>{gemKey='';try{localStorage.removeItem(KEYLS)}catch(e){}$('#gemModel').innerHTML='<option value="">키 저장 후 불러와요</option>';gs('키를 지웠어요')});
+$('#gemModel').addEventListener('change',e=>{gemModel=e.target.value;try{localStorage.setItem(MODLS,gemModel)}catch(e){}});
+if(gemKey){$('#gemKey').placeholder='저장된 키가 있어요';loadModels()}
+
 function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('#chat').appendChild(d);return d}
 async function ask(q){
-  if(busy||!q)return;if(!sample){bubble('ai','상담 기능은 Claude 앱 안에서 이 페이지를 열었을 때 쓸 수 있어요.');return}
-  busy=true;bubble('me',q);const out=bubble('ai','생각하는 중…');
-  if(!history.length)history.push({role:'user',content:INSTR+(demo?'\n(지금은 예시 데이터야. 그 점을 한 문장으로 언급해.)':'')+'\n\n'+context()+'\n\n질문: '+q});else history.push({role:'user',content:q});
-  try{const r=await sample(history,{cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text;history.push({role:'assistant',content:r.text})}
-  catch(e){history.pop();out.textContent=e.code==='rate_limited'?'잠시 후 다시 시도해주세요.':e.code==='not_granted'?'상담 기능 사용이 허용되지 않았어요.':'답을 받지 못했어요. 다시 시도해주세요.';if(!history.length)history=[]}
+  if(busy||!q)return;
+  if(!gemKey||!gemModel){bubble('ai','앱 안에서 바로 상담하려면 위에서 Gemini 키를 연결해주세요. 키 없이 하려면 "상담용 요약 복사"를 눌러 AI 채팅에 붙여넣으면 돼요.');return}
+  busy=true;bubble('me',q);const out=bubble('ai','생각하는 중…');history.push({role:'user',parts:[{text:q}]});
+  try{const r=await fetch(GURL+'models/'+encodeURIComponent(gemModel)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gemKey},
+      body:JSON.stringify({systemInstruction:{parts:[{text:sysText()}]},contents:history})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+    const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim()||'답이 비어 있어요. 다시 물어봐 주세요.';
+    out.textContent=t;history.push({role:'model',parts:[{text:t}]});
+  }catch(e){history.pop();out.textContent=/Failed to fetch|NetworkError|Load failed/i.test(e.message)?'여기서는 외부 연결이 막혀 있어요. GitHub Pages 주소나 내려받은 파일로 열어주세요.':'답을 받지 못했어요: '+e.message}
   busy=false;out.scrollIntoView({block:'nearest'})}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#fAsk').addEventListener('submit',e=>{e.preventDefault();const q=$('#askIn').value.trim();$('#askIn').value='';ask(q)});
 
 /* ---------- boot ---------- */
-render();
-(async()=>{
-  claude.use('sample').then(s=>{sample=s}).catch(()=>{});
-  let tm=setTimeout(()=>{if(mode==='loading'){mode='local';lsLoad();refreshDemo();render();setStatus('서버 응답이 없어 이 기기에만 저장돼요')}},10000);
-  try{
-    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!d||!u)throw 0;db=d;uid=await u.id();if(!uid)throw 0;
-    const got={};
-    ['checkins','money','growth'].forEach(k=>db.collection(P[k]()).onSnapshot(snap=>{clearTimeout(tm);if(mode==='loading')mode='db';got[k]=1;
-      S[k]=snap.docs.map(x=>({id:x.id,...x.data()}));refreshDemo();render();if(Object.keys(got).length===3)setStatus('내 계정에 비공개로 저장돼요')},err=>{clearTimeout(tm);setStatus('불러오기 실패: '+(err.message||err))}));
-  }catch(e){clearTimeout(tm);if(mode==='loading'){mode='local';lsLoad();refreshDemo();render();setStatus('이 기기에만 저장돼요 (로그인하면 계정에 저장)')}}
-})();
+lsLoad();refreshDemo();mode='local';render();setStatus('기록은 이 기기에만 저장돼요');
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
