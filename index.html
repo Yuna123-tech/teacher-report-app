@@ -126,6 +126,49 @@ nav.tab button[aria-current=page]{background:var(--soft);box-shadow:inset 0 3px 
 .card>p,.card>.small,.card>.mute{margin-left:14px!important;margin-right:14px!important}
 .rx{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}.rx b{font-size:14px!important;white-space:nowrap}
 </style>
+<style>
+/* color mode: explicit variables (works on older phones), follows phone setting in 자동 */
+:root{color-scheme:light;--bg:#f3f3f0;--card:#ffffff;--ink:#141414;--mute:#5a5e63;--line:#cfcfca;--soft:#f2f2ee;--rx:#141414;--health:#18794e;--mind:#5b45c9;--rel:#c4320a;--work:#1f4fd1;--money:#a8650b;--growth:#0e7c7b}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]):not([data-theme=light]){color-scheme:dark;--bg:#1c1d1f;--card:#242528;--ink:#ebebe8;--mute:#a7aaaf;--line:#3d3f43;--soft:#2c2d31;--rx:#cfcfcb;--health:#4cc38a;--mind:#a495ff;--rel:#ff7a59;--work:#6f9bff;--money:#e3a548;--growth:#3fc1bd}}
+:root[data-theme=dark]:not([data-mode=light]),:root[data-mode=dark]{color-scheme:dark;--bg:#1c1d1f;--card:#242528;--ink:#ebebe8;--mute:#a7aaaf;--line:#3d3f43;--soft:#2c2d31;--rx:#cfcfcb;--health:#4cc38a;--mind:#a495ff;--rel:#ff7a59;--work:#6f9bff;--money:#e3a548;--growth:#3fc1bd}
+:root[data-mode=light]{color-scheme:light;--bg:#f3f3f0;--card:#ffffff;--ink:#141414;--mute:#5a5e63;--line:#cfcfca;--soft:#f2f2ee;--rx:#141414;--health:#18794e;--mind:#5b45c9;--rel:#c4320a;--work:#1f4fd1;--money:#a8650b;--growth:#0e7c7b}
+html,body{background:var(--bg)}
+.top{position:relative;display:block!important}.topbtns{position:absolute;right:0;top:calc(12px + env(safe-area-inset-top));display:flex;gap:6px}.top h1{margin-top:12px}
+.topbtns button{min-height:32px!important;padding:0 10px!important;font-size:12px!important}
+.modebtn{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 10px;font-size:12.5px;font-weight:600}
+/* expert report */
+.rxdoc h4{font-size:14px;margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--rx)}
+.rxdoc p{margin:6px 0}.rxdoc .fine{margin-top:14px;padding-top:8px;border-top:1px dotted var(--line)}
+.tbl.fx{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
+.ul,.ol{margin:6px 0;padding-left:20px}.ul li,.ol li{margin:6px 0;font-size:14.5px}.ol small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.ol a,.rxdoc a{color:var(--work)}
+/* tablet and PC */
+@media (min-width:760px){.wrap{max-width:900px;padding:0 24px}.ckf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){
+ body{padding-bottom:40px;padding-left:208px}
+ .wrap{max-width:1180px}
+ nav.tab{top:0;bottom:0;right:auto;width:208px;border-top:0!important;border-right:2px solid var(--rx);padding:calc(18px + env(safe-area-inset-top)) 0 0}
+ nav.tab div{display:flex!important;flex-direction:column;max-width:none}
+ nav.tab button{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;min-height:52px!important;padding:0 22px!important;font-size:15px!important}
+ nav.tab button[aria-current=page]{box-shadow:inset 4px 0 0 var(--ink)!important}
+ nav.tab::before{content:"나의 교사 리포트";display:block;font-weight:700;font-size:16px;padding:6px 22px 16px;border-bottom:3px double var(--rx);margin-bottom:8px}
+ .view.on{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}
+ .view.on>*{grid-column:auto}
+ #v-home.on{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+ #v-home.on>#homeAlert{grid-column:1/-1}
+ #v-home.on>.life{grid-row:span 3}
+ .span2,#testAlert,#v-insight.on>.card:first-child{grid-column:1/-1}
+ #v-log.on{grid-template-columns:minmax(0,1fr)}#v-log .seg,#v-log .pane.on{max-width:760px}
+ #p-day.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;max-width:none!important}
+ #p-day>.card:first-child,#p-day>.save{grid-column:1/-1}
+ .save{bottom:16px!important}
+ #v-coach.on{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #v-coach.on>#coachChips,#v-coach.on>#chat,#v-coach.on>#fAsk,#v-coach.on>.small{grid-column:1/-1}
+ .ask{bottom:0!important}
+ .sheet .wrap,.help .wrap{max-width:780px}
+ .toast{bottom:40px}
+ #radar{max-width:380px;height:340px}
+}
+</style>
 </head>
 <body>
 
@@ -143,7 +186,7 @@ body.isdemo .demo{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 </style>
 <div class="wrap">
-  <div class="top"><div><div class="small" id="dateLbl"></div><h1 id="hello">오늘의 나</h1></div><button class="helpbtn" type="button" data-help="crisis">도움이 필요할 때</button></div>
+  <div class="top"><div><div class="small" id="dateLbl"></div><h1 id="hello">오늘의 나</h1></div><div class="topbtns"><button class="modebtn" type="button" id="modeBtn" aria-label="화면 밝기 설정">자동</button><button class="helpbtn" type="button" data-help="crisis">도움이 필요할 때</button></div></div>
   <div class="demo">지금은 예시 데이터예요. 첫 체크인을 저장하면 내 기록으로 바뀌고, 기록은 이 기기에만 저장돼요.</div>
 </div>
 
@@ -327,6 +370,7 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .kp div{background:var(--soft);border-radius:6px;padding:10px 12px}.kp b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}.kp span{font-size:12px;color:var(--mute)}
 </style>
 <section class="view" id="v-insight">
+  <div class="card span2"><div class="sec"><h2>전문가 소견서</h2><span class="small">무료 · 기기 안에서 작성</span></div><div id="expert"></div></div>
   <div class="card"><h2>인생 리포트</h2><div class="small" style="margin:2px 0 8px">최근 2주 기록 기준, 영역마다 근거 숫자와 함께</div><div id="report"></div></div>
   <div class="card"><h2>공인 검사 결과</h2><div class="small" style="margin:2px 0 6px">가장 최근 결과 · 영역 점수에 절반 비중으로 반영돼요</div><div id="testSummary"></div></div>
   <div class="card"><h2>영역별 흐름</h2><div class="small" style="margin:2px 0 6px">최근 30일, 하루 점수</div><div id="sparks"></div></div>
@@ -353,14 +397,15 @@ details[open].card summary::after{content:"–"}
 <section class="view" id="v-coach">
   <div class="card">
     <h2>나를 위한 상담</h2>
-    <div class="mute" style="margin-top:4px">여섯 영역 기록을 한꺼번에 읽고 이야기해줘요.</div>
+    <div class="mute" style="margin-top:4px">여섯 영역 기록, 검사, 검진을 한꺼번에 읽고 이야기해줘요.</div>
+    <div class="small" id="engine" style="margin-top:6px"></div>
     <button class="btn2" type="button" id="copySum" style="background:var(--ink);color:var(--bg);border:0">상담용 요약 복사 <span style="opacity:.6;font-weight:400">· 무료</span></button>
     <div class="small" style="margin-top:6px">복사해서 Claude나 Gemini 채팅에 붙여넣으면 돼요.</div>
     <textarea id="sumBox" readonly style="display:none;margin-top:10px;min-height:120px" aria-label="상담용 요약"></textarea>
   </div>
   <details class="card" id="gemBox">
-    <summary>앱 안에서 바로 상담 (내 Gemini 키)</summary>
-    <div class="small" style="margin-top:8px">키는 이 기기에만 저장돼요. 상담할 때 기록 요약이 Google Gemini로 전송되고, 사용량에 따라 요금이 생길 수 있어요. Claude 앱 안에서는 외부 연결이 막혀 GitHub 주소로 열어야 해요.</div>
+    <summary>Gemini 키 연결 (선택)</summary>
+    <div class="small" style="margin-top:8px">키는 이 기기에만 저장돼요. Google AI Studio에서 무료 등급 키를 받을 수 있지만 하루 사용량 제한이 있고, 무료 등급은 입력 내용이 Google 제품 개선에 쓰일 수 있어요. 키가 없어도 기기 안 전문가 소견으로 무료 상담이 돼요. Claude 앱 안에서는 Gemini 대신 Claude가 답해요.</div>
     <label class="l" for="gemKey">Gemini API 키</label><input type="password" id="gemKey" autocomplete="off" placeholder="aistudio.google.com에서 발급">
     <label class="l" for="gemModel">모델</label><select id="gemModel"><option value="">키 저장 후 불러와요</option></select>
     <div class="row2"><button class="btn2" type="button" id="gemSave">키 저장·연결</button><button class="btn2" type="button" id="gemClear">키 지우기</button></div>
@@ -525,7 +570,7 @@ function render(){
   // insight
   $('#report').innerHTML=AREAS.map(([k,n,c])=>{const [a,b]=areaText(k,s._w);const tl=TESTS.filter(T=>T.area===k||(k==='health'&&T.id==='cbi')).map(T=>{const x=latestT(T.id);return x?`${T.title} ${scoreTxt(x)}(${x.band.l})`:null}).filter(Boolean);if(k==='health'){const ck=latestCk();if(ck){const jj=judge(ck),bad=CHK.filter(f=>jj[f.k]>=1).map(f=>f.n+(jj[f.k]===2?' 질환의심':' 경계'));tl.push(`검진(${ck.date}) ${bad.length?bad.join(', '):'모두 정상A'}`)}}return `<div class="rep" style="--c:${c}"><div class="sc">${s[k]==null?'–':s[k]}</div><div><b>${n}</b><p>${esc(a)}</p>${tl.length?`<p>검사: ${esc(tl.join(' · '))}</p>`:''}<p style="color:var(--ink)">${esc(b)}</p></div></div>`}).join('');
   $('#testSummary').innerHTML=TESTS.map(T=>{const x=latestT(T.id),tr=trendOf(T.id);return x?`<div class="tbl ts" data-detail2="${T.id}"><span><b>${esc(T.title)}</b><small>${esc(T.name)} · ${esc(x.date.slice(5).replace('-','/'))}</small></span><span class="num"><b>${esc(x.max==null?Number(x.score).toLocaleString():x.score)}</b> <small class="chip" style="--c:${x.band.c}">${esc(x.band.l)}</small></span><span>${tr?`<svg data-mini="${T.id}" height="26"></svg>`:''}</span><span><small style="color:${tr?tr.color:'var(--mute)'}">${tr?tr.label:'1회'}</small></span></div>`:''}).join('')||'<div class="mute">검사 탭에서 첫 검사를 해보세요.</div>';
-  renderTests();
+  renderTests();renderExpert();showEngine();
   const rs=riskState();$('#homeAlert').innerHTML=rs.crisis?`<button class="alert crit" type="button" data-help="crisis"><b>최근 검사에서 위기 신호가 있었어요</b><span>지금 바로 이야기할 수 있는 곳 보기 ›</span></button>`:rs.high.length?`<button class="alert" type="button" data-help="care"><b>${esc(rs.high.map(t=>t.title).join(', '))} 점수가 높아요</b><span>전문가와 이야기해보길 권해요 ›</span></button>`:rs.ckBad&&rs.ckBad.length?`<button class="alert" type="button" data-go="tests"><b>건강검진 질환의심: ${esc(rs.ckBad.join(', '))}</b><span>병원에서 확인 검사를 받아보세요. 고혈압·당뇨 질환의심은 확진검사 본인부담이 없어요 ›</span></button>`:rs.suggestPHQ?`<button class="alert soft" type="button" data-go="tests"><b>최근 기분이 낮은 날이 많았어요</b><span>PHQ-9 우울 검사로 확인해보세요 ›</span></button>`:(()=>{const due=TESTS.filter(T=>{const x=lastEver(T.id);return !x||shift(x.date,T.every)<=TODAY}).slice(0,2);return due.length?`<button class="alert soft" type="button" data-go="tests"><b>할 때가 된 검사: ${esc(due.map(t=>t.title).join(', '))}</b><span>검사 탭에서 몇 분이면 끝나요 ›</span></button>`:''})();
   $('#sparks').innerHTML=AREAS.slice(0,4).map(([k,n,c])=>`<div class="spark" style="--c:${c}"><span>${n}</span><svg data-k="${k}"></svg><b style="color:${c}">${s[k]==null?'–':s[k]}</b></div>`).join('');
   drawSparks();
@@ -675,13 +720,21 @@ $('#gemClear').addEventListener('click',()=>{gemKey='';try{localStorage.removeIt
 $('#gemModel').addEventListener('change',e=>{gemModel=e.target.value;try{localStorage.setItem(MODLS,gemModel)}catch(e){}});
 if(gemKey){$('#gemKey').placeholder='저장된 키가 있어요';loadModels()}
 function bubble(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('#chat').appendChild(d);return d}
+let claudeAI=null,hist=[];
+function engineName(){return claudeAI?'Claude (Claude 앱 안에서 무료, 기록 저장 안 함)':gemKey&&gemModel?'Gemini (내 키)':'기기 안 전문가 소견 (무료, 기록이 밖으로 안 나감)'}
+function showEngine(){const e=$('#engine');if(e)e.textContent='지금 상담 엔진: '+engineName()}
+if(self.claude?.use)claude.use('sample').then(x=>{claudeAI=x;showEngine()}).catch(()=>{});
 async function ask(q){if(busy||!q)return;
-  if(!gemKey||!gemModel){if(hasRisk(q))openHelp('crisis');bubble('ai','앱 안에서 바로 상담하려면 위의 "내 Gemini 키"를 연결해주세요. 키 없이 하려면 "상담용 요약 복사"를 눌러 AI 채팅에 붙여넣으면 돼요.');$('#gemBox').open=true;return}
-  busy=true;bubble('me',q);if(hasRisk(q))setTimeout(()=>openHelp('crisis'),300);const out=bubble('ai','생각하는 중…');history.push({role:'user',parts:[{text:q}]});
-  try{const r=await fetch(GURL+'models/'+encodeURIComponent(gemModel)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gemKey},body:JSON.stringify({systemInstruction:{parts:[{text:sysText()}]},contents:history})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
-    let t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim()||'답이 비어 있어요. 다시 물어봐 주세요.';if(/^\s*\[위기\]/.test(t)){t=t.replace(/^\s*\[위기\]\s*/,'');setTimeout(()=>openHelp('crisis'),300)}out.textContent=t;history.push({role:'model',parts:[{text:t}]})}
-  catch(e){history.pop();out.textContent='답을 받지 못했어요: '+netErr(e.message)}
+  busy=true;bubble('me',q);if(hasRisk(q))setTimeout(()=>openHelp('crisis'),300);const out=bubble('ai','생각하는 중…');
+  const done=t=>{if(/^\s*\[위기\]/.test(t)){t=t.replace(/^\s*\[위기\]\s*/,'');setTimeout(()=>openHelp('crisis'),300)}out.textContent=t;hist.push({r:'model',t})};
+  hist.push({r:'user',t:q});
+  try{
+    if(claudeAI){const msgs=hist.map((h,i)=>({role:h.r==='user'?'user':'assistant',content:i===0?sysText()+'\n\n질문: '+h.t:h.t}));
+      const r=await claudeAI(msgs,{cache:false,onText:({text})=>{out.textContent=text}});done(r.text)}
+    else if(gemKey&&gemModel){const r=await fetch(GURL+'models/'+encodeURIComponent(gemModel)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gemKey},body:JSON.stringify({systemInstruction:{parts:[{text:sysText()}]},contents:hist.map(h=>({role:h.r,parts:[{text:h.t}]}))})});
+      const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);done((j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim()||'답이 비어 있어요. 다시 물어봐 주세요.')}
+    else{await new Promise(r=>setTimeout(r,250));done(localAnswer(q))}}
+  catch(e){hist.pop();out.textContent='AI 답을 받지 못해서 기기 안 소견으로 답할게요.\n\n'+localAnswer(q)}
   busy=false;out.scrollIntoView({block:'nearest'})}
 $('#coachChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#fAsk').addEventListener('submit',e=>{e.preventDefault();const q=$('#askIn').value.trim();$('#askIn').value='';ask(q)});
@@ -1013,6 +1066,78 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if
 $('#tSave').addEventListener('click',()=>{setSetting('tName',$('#tName').value.trim().slice(0,30));setSetting('tPhone',$('#tPhone').value.trim().slice(0,20));toast('저장했어요')});
 $('#tName').value=setting('tName')||'';$('#tPhone').value=setting('tPhone')||'';
 
+/* ---------- expert report: on-device, free, rule- and evidence-based ---------- */
+const REF={
+ sleep:['수면 7시간 이상 권고: Watson NF et al. AASM·SRS 합의문. Sleep 2015;38(6):843-844','https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/'],
+ pa:['주 150~300분 중간 강도 신체활동: WHO 2020 지침. Bull FC et al. Br J Sports Med 2020;54:1451-1462','https://pmc.ncbi.nlm.nih.gov/articles/7719906/'],
+ hours:['주 55시간 이상 근무와 뇌졸중·허혈성 심장질환 위험: WHO·ILO 공동 추정 2021','https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo'],
+ checkup:['보건복지부 고시 「건강검진 실시기준」 [별표 4] 검사항목별 판정기준','https://www.law.go.kr'],
+ social:['사회적 관계와 사망 위험: Holt-Lunstad J, Smith TB, Layton JB. PLoS Med 2010;7(7):e1000316',''],
+ ba:['우울에 대한 행동활성화: Cuijpers P, van Straten A, Warmerdam L. Clin Psychol Rev 2007;27(3):318-326',''],
+ recovery:['업무 후 심리적 분리와 회복: Sonnentag S, Fritz C. J Occup Health Psychol 2007;12(3):204-221',''],
+ audit:['AUDIT-C 한국 성인 기준점 5점','https://pmc.ncbi.nlm.nih.gov/articles/PMC6039362']};
+const LV=['양호','관찰','주의','위험'],LVC=[GRN,'#a8860b',AMB,RED];
+function corr(xs,ys){const n=xs.length;if(n<8)return null;const mx=mean(xs),my=mean(ys);let a=0,b=0,c=0;for(let i=0;i<n;i++){const dx=xs[i]-mx,dy=ys[i]-my;a+=dx*dy;b+=dx*dx;c+=dy*dy}
+  if(!b||!c)return null;const r=a/Math.sqrt(b*c),crit=1.96/Math.sqrt(n-2+1.96*1.96);return {r,n,sig:Math.abs(r)>=crit}}
+function pairs(fx,fy){const xs=[],ys=[];checks().slice(-90).forEach(c=>{const x=fx(c),y=fy(c);if(x!=null&&y!=null&&!isNaN(x)&&!isNaN(y)){xs.push(+x);ys.push(+y)}});return corr(xs,ys)}
+function expertReport(){
+  const s=scores(0),p=scores(14),w=s._w,F=[],strengths=[],recs=[];
+  const add=(area,lv,title,ev,rec,ref)=>{F.push({area,lv,title,ev,rec,ref});if(rec)recs.push({lv,area,rec,ref})};
+  /* tests */
+  TESTS.forEach(T=>{const x=latestT(T.id);if(!x)return;const tr=trendOf(T.id);let lv=Math.min(3,x.band.lv);if(tr&&tr.dir<0&&lv<3)lv=Math.max(lv,1);
+    const ev=`${T.name} ${scoreTxt(x)} (${x.band.l}, ${x.date})`+(tr?` · 추세 ${tr.label}`:'');
+    if(x.crisis)add(T.area,3,'자해·죽음에 대한 생각 응답',ev,'오늘 바로 109(24시간) 또는 가까운 사람과 이야기하세요. 위급하면 119.','');
+    else if(lv>=2)add(T.area,lv,`${T.title} ${x.band.l}`,ev,{phq9:'즐거움을 주던 활동을 하루 1개씩 일정에 넣어 실행해보세요(행동활성화). 2주 뒤 재검사, 10점 이상이 이어지면 정신건강의학과 상담.',gad7:'걱정 시간을 하루 15분으로 정해두고 그 외엔 메모만 하기. 10점 이상이 이어지면 전문가 상담.',who5:'PHQ-9로 우울 여부를 확인하세요.',pss10:'이번 주에 내려놓을 일 1개, 부탁할 일 1개를 정하세요.',cbi:'퇴근 후 업무 연락을 끊는 시간을 정하세요(심리적 분리). 업무 분장 조정도 학교와 상의해보세요.',lone:'이번 주에 한 사람에게 먼저 연락하세요. 정기 모임 하나가 관계 회복에 효과적이에요.',mspss:'지지가 가장 약한 쪽(가족·친구·특별한 사람)과 접점을 늘려보세요.',auditc:'마시는 날을 주 2일 이하로, 한 번에 4잔 이하로 줄이는 목표를 세워보세요.',brs:'힘들 때 기댈 사람과 방법을 미리 적어두세요.',swls:'가장 낮은 영역 하나를 골라 작은 목표를 세워보세요.'}[T.id]||'',{phq9:REF.ba,cbi:REF.recovery,lone:REF.social,mspss:REF.social,auditc:REF.audit}[T.id]);
+    else if(x.band.lv===0&&x.norm>=70)strengths.push(`${T.title}: ${scoreTxt(x)} ${x.band.l}`)});
+  /* checkup */
+  const ck=latestCk();if(ck){const j=judge(ck),bad=CHK.filter(f=>j[f.k]===2),bd=CHK.filter(f=>j[f.k]===1);
+    if(bad.length)add('health',2,`건강검진 질환의심 ${bad.length}개`,bad.map(f=>`${f.n} ${ck.v[f.k]}${f.u}`).join(', ')+` (${ck.date})`,'병원에서 확인 검사를 받으세요. 고혈압·당뇨 질환의심은 검진 다음 해 3월 31일까지 확진검사 본인부담이 없어요.',REF.checkup);
+    if(bd.length)add('health',1,`건강검진 경계 ${bd.length}개`,bd.map(f=>`${f.n} ${ck.v[f.k]}${f.u}`).join(', '),'식습관·운동으로 관리하고 다음 검진에서 다시 확인하세요.',REF.checkup);
+    if(!bad.length&&!bd.length)strengths.push(`건강검진(${ck.date}) 모든 항목 정상A`)}
+  /* daily data */
+  if(w.length>=5){const sl=mean(w.map(c=>num(c.sleep))),wk=w.filter(c=>c.date>=shift(TODAY,-6)),hrs=wk.reduce((a,c)=>a+(+c.hours||0),0),ex=wk.reduce((a,c)=>a+(+c.exercise||0),0);
+    if(sl!=null&&sl<7)add('health',sl<6?2:1,`수면 부족 (평균 ${r1(sl)}시간)`,`최근 2주 체크인 ${w.length}일`,'매일 같은 시간에 일어나기, 잠자리에서 휴대폰 보지 않기, 오후 커피 줄이기부터 시작하세요.',REF.sleep);
+    else if(sl!=null)strengths.push(`수면 평균 ${r1(sl)}시간 (권고 7시간 이상 충족)`);
+    if(wk.length>=4){if(hrs>=55)add('work',2,`주 ${Math.round(hrs)}시간 근무`,'최근 7일 근무시간 합계','주 55시간 아래로 줄이는 게 우선이에요. 평일 하루는 정시 퇴근을 정해 지켜보세요.',REF.hours);
+      else if(hrs>=48)add('work',1,`주 ${Math.round(hrs)}시간 근무`,'최근 7일 근무시간 합계','퇴근 후 업무 연락을 끊는 시간을 정해보세요.',REF.recovery);
+      const ipaq=latestT('ipaq');if(!ipaq){if(ex<150)add('health',ex<60?2:1,`신체활동 주 ${ex}분`,'최근 7일 운동 기록 합계','주 150분(하루 30분×5일) 중간 강도 활동을 목표로, 걷기부터 시작하세요.',REF.pa);else strengths.push(`신체활동 주 ${ex}분 (WHO 권고 충족)`)}}
+    const met=w.filter(c=>Array.isArray(c.people)),alone=met.filter(c=>!c.people.length).length;
+    if(met.length>=5&&alone/met.length>=.5)add('rel',1,'혼자 보낸 날이 많아요',`${met.length}일 중 ${alone}일`,'가까운 사람과의 짧은 통화나 식사 약속을 주 1회 잡아보세요.',REF.social)}
+  /* money */
+  const m=months(),L=m[m.length-1];if(L&&L.income){const rate=L.saving/L.income*100;if(rate<10)add('money',2,`저축률 ${Math.round(rate)}%`,`${L.month} 기록`,'월급날 자동이체로 실수령의 10%부터 먼저 떼어두세요.','');else if(rate<20)add('money',1,`저축률 ${Math.round(rate)}%`,`${L.month} 기록`,'자동이체 금액을 실수령의 20% 쪽으로 조금씩 올려보세요.','');else strengths.push(`저축률 ${Math.round(rate)}%`)}
+  /* area strengths */
+  AREAS.forEach(([k,n])=>{if(s[k]!=null&&s[k]>=75)strengths.push(`${n} 영역 ${s[k]}점`)});
+  /* correlations */
+  const C=[['수면 시간','마음 점수',c=>num(c.sleep),DAY.mind],['운동(분)','스트레스(낮을수록 좋음)',c=>num(c.exercise),c=>num(c.stress)==null?null:11-c.stress],['함께한 사람 수','기분',c=>Array.isArray(c.people)?c.people.length:null,c=>num(c.mood)],['근무시간','에너지',c=>num(c.hours)>3?+c.hours:null,c=>num(c.energy)],['수면 시간','수업·업무 만족',c=>num(c.sleep),c=>num(c.teach)],['근무시간','관계 점수',c=>num(c.hours)>3?+c.hours:null,DAY.rel]]
+    .map(([a,b,fx,fy])=>{const r=pairs(fx,fy);return r?{a,b,...r}:null}).filter(x=>x&&x.sig).sort((x,y)=>Math.abs(y.r)-Math.abs(x.r)).slice(0,4);
+  F.sort((a,b)=>b.lv-a.lv);recs.sort((a,b)=>b.lv-a.lv);
+  const o=overallOf(s),top=F.filter(f=>f.lv>=2).length;
+  const due=TESTS.filter(T=>{const x=lastEver(T.id);return !x||shift(x.date,T.every)<=TODAY}).map(T=>T.title);
+  return {s,p,o,F,strengths:[...new Set(strengths)].slice(0,6),recs:recs.filter((r,i,a)=>a.findIndex(q=>q.rec===r.rec)===i).slice(0,6),C,due,n:w.length,nT:tests().length,ck,
+    summary:o==null?'기록이 쌓이면 소견이 작성돼요.':`${verdict(s)[0]}. 종합 ${o}점${overallOf(p)!=null?`(2주 전 ${overallOf(p)}점)`:''}. 주의 이상 소견 ${top}건${F[0]?`, 가장 먼저 챙길 것은 "${F[0].title}"`:''}.`}}
+function renderExpert(){const R=expertReport();
+  $('#expert').innerHTML=`<div class="rxdoc">
+   <div class="rx"><div><span>작성일</span><b>${esc(TODAY.replace(/-/g,'.'))}</b></div><div><span>분석 자료</span><b>체크인 ${R.n}일 · 검사 ${R.nT}회${R.ck?' · 검진 1회':''}</b></div></div>
+   <h4>1. 종합 소견</h4><p>${esc(R.summary)}</p>
+   <h4>2. 주요 소견</h4>${R.F.length?`<div class="tbl thead fx"><span>소견</span><span>근거</span><span>등급</span></div>`+R.F.slice(0,8).map(f=>`<div class="tbl fx"><span><b>${esc(f.title)}</b><small>${esc(AC[f.area]?.[1]||'')}</small></span><span><small>${esc(f.ev)}</small></span><span><small class="chip" style="--c:${LVC[f.lv]}">${LV[f.lv]}</small></span></div>`).join(''):'<p class="small">특별한 주의 소견이 없어요.</p>'}
+   <h4>3. 강점</h4>${R.strengths.length?'<ul class="ul">'+R.strengths.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="small">기록이 더 쌓이면 보여요.</p>'}
+   <h4>4. 권고 (처방)</h4>${R.recs.length?'<ol class="ol">'+R.recs.map(r=>`<li><b>[${esc(AC[r.area]?.[1]||'')}]</b> ${esc(r.rec)}${r.ref&&r.ref[0]?`<small>근거: ${r.ref[1]?`<a href="${esc(r.ref[1])}" target="_blank" rel="noopener">${esc(r.ref[0])}</a>`:esc(r.ref[0])}</small>`:''}</li>`).join('')+'</ol>':'<p class="small">지금 리듬을 유지하세요.</p>'}
+   <h4>5. 연관 분석</h4>${R.C.length?R.C.map(c=>`<p class="small"><b>${esc(c.a)}</b> ↔ <b>${esc(c.b)}</b>: r = ${c.r.toFixed(2)} (n=${c.n}, p&lt;.05) · ${c.r>0?'함께 오르내려요':'반대로 움직여요'}</p>`).join('')+'<p class="small">상관관계는 함께 변한다는 뜻이지, 하나가 다른 하나의 원인이라는 뜻은 아니에요.</p>':'<p class="small">통계적으로 의미 있는 연관은 아직 없어요(최소 8일 이상 기록 필요).</p>'}
+   <h4>6. 추적 관찰</h4><p class="small">${R.due.length?'다시 할 때가 된 검사: '+esc(R.due.join(', ')):'예정된 검사가 없어요.'}${R.ck?'':' 건강검진 결과가 없어요. 검사 탭에서 결과지를 넣어주세요.'}</p>
+   <p class="small fine">이 소견서는 기기 안에서 규칙과 공개된 연구 기준으로 자동 작성돼요. 무료이고 기록이 밖으로 나가지 않아요. 의학적 진단을 대신하지 않아요.</p></div>`;
+  return R}
+
+/* free local counselor: answers from the report when no AI engine is available */
+function localAnswer(q){const R=expertReport(),pick=k=>R.F.filter(f=>f.area===k),fmt=a=>a.length?a.slice(0,3).map(f=>`- ${f.title}: ${f.ev}${f.rec?`\n  → ${f.rec}`:''}`).join('\n'):'- 특별한 주의 소견이 없어요.';
+  let body;
+  if(/번아웃|지쳐|지침|피곤|일|업무|퇴근/.test(q))body='일과 번아웃 쪽 소견이에요.\n'+fmt([...pick('work'),...R.F.filter(f=>/번아웃|근무/.test(f.title))]);
+  else if(/관계|외로|친구|가족|사람/.test(q))body='관계 쪽 소견이에요.\n'+fmt(pick('rel'));
+  else if(/돈|저축|재정|월급/.test(q))body='돈 쪽 소견이에요.\n'+fmt(pick('money'));
+  else if(/건강|검진|혈압|혈당|잠|수면|운동|술/.test(q))body='건강 쪽 소견이에요.\n'+fmt(pick('health'));
+  else if(/검사|해석|점수/.test(q))body='검사 결과 요약이에요.\n'+TESTS.map(T=>{const x=latestT(T.id),tr=trendOf(T.id);return x?`- ${T.title}: ${scoreTxt(x)} ${x.band.l}${tr?` (추세 ${tr.label})`:''}`:null}).filter(Boolean).join('\n');
+  else body=`${R.summary}\n\n가장 먼저 챙길 것:\n${fmt(R.F)}`+(R.strengths.length?`\n\n잘하고 있는 것:\n${R.strengths.slice(0,3).map(x=>'- '+x).join('\n')}`:'');
+  return body+'\n\n이 답은 기기 안에서 무료로 만든 소견이에요. 대화하듯 깊게 이야기하려면 Claude 앱 안에서 열거나, Gemini 키를 연결하거나, "상담용 요약 복사"를 AI 채팅에 붙여넣으세요.'}
+
 /* ---------- nav ---------- */
 const ICON={tests:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',log:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',insight:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',coach:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'};
 const TABS=[['home','홈'],['log','기록'],['tests','검사'],['insight','분석'],['coach','상담']];
@@ -1034,6 +1159,11 @@ function snap(){H?.snapshot?.(()=>({draft,note:$('#cNote').value,date:$('#cDate'
 $('#cNote').addEventListener('input',snap);
 
 /* ---------- boot ---------- */
+const MODES=[['auto','자동'],['light','밝게'],['dark','어둡게']];
+function applyMode(){const m=setting('mode')||'auto';document.documentElement.dataset.mode=m;$('#modeBtn').textContent=MODES.find(x=>x[0]===m)[1];$('#modeBtn').setAttribute('aria-label','화면 밝기: '+MODES.find(x=>x[0]===m)[1]);const dark=m==='dark'||(m==='auto'&&(document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)));document.querySelector('meta[name=theme-color]').setAttribute('content',dark?'#1c1d1f':'#f3f3f0')}
+$('#modeBtn').addEventListener('click',()=>{const m=setting('mode')||'auto',i=MODES.findIndex(x=>x[0]===m);setSetting('mode',MODES[(i+1)%3][0]);applyMode();toast('화면: '+MODES[(i+1)%3][1]+(MODES[(i+1)%3][0]==='auto'?' (폰 설정을 따라가요)':''));setTimeout(render,50)});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyMode)}catch(e){}
+applyMode();
 const hr=new Date().getHours();
 $('#hello').textContent=hr<11?'좋은 아침이에요':hr<17?'오늘도 수고 많아요':'오늘 하루 어땠어요?';
 $('#dateLbl').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
