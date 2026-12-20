@@ -1,0 +1,6 @@
+Bundled third-party libraries (unmodified):
+- tesseract.js 5.1.1, tesseract.js-core 5.1.1 (Apache-2.0) https://github.com/naptha/tesseract.js
+- Korean traineddata 4.0.0_best_int via @tesseract.js-data/kor (Apache-2.0, tesseract-ocr/tessdata)
+- pdf.js 3.11.174 (Apache-2.0) https://github.com/mozilla/pdf.js
+- JSZip 3.10.1 (MIT or GPLv3) https://github.com/Stuk/jszip
+- Noto Sans KR subset (SIL Open Font License 1.1) https://github.com/notofonts/noto-cjk

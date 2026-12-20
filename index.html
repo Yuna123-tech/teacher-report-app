@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3f3f1">
 <title>나의 교사 리포트</title>
 <meta name="claude:search" content="교사가 자기 삶을 기록하고 분석하는 개인 앱. 건강검진 결과지 PDF를 읽어 판정기준으로 반영하고, 검사 점수의 추세와 의미 있는 변화를 보여준다. PHQ-9, GAD-7, WHO-5, PSS-10, 코펜하겐 번아웃, 외로움, 재정 웰빙 같은 공인 검사를 출처와 함께 제공하고, 위기 신호가 보이면 109 등 도움받을 곳을 보여준다. 매일 마음·건강·관계·일을 탭 몇 번으로 체크인하고, 월별 돈과 성장 활동을 기록하면 여섯 영역의 인생 균형 휠, 영역별 추세, 나만의 패턴을 보여준다. 기록은 기기에만 저장되고 백업할 수 있으며, 요약 복사나 자신의 Gemini API 키로 AI 상담을 받는다. 하단 탭이 있는 깔끔한 모바일 앱 형태.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111214);--card:light-dark(#ffffff,#1b1c20);--ink:light-dark(#17181a,#f1f1f3);--mute:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#ecebe6,#2a2b30);--soft:light-dark(#f3f2ee,#232429);--health:#1fa463;--mind:#7a5cf5;--rel:#f2645a;--work:#2f6bff;--money:#f2a516;--growth:#11a9a0;--shadow:0 1px 2px rgb(0 0 0/.04),0 6px 20px rgb(0 0 0/.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,6 +50,7 @@ h1,h2,h3{letter-spacing:-.01em;font-weight:700}h2{font-size:18px}
 .due{font-style:normal;color:var(--rel);font-weight:600}
 .go{border-radius:4px!important;min-height:36px!important;padding:0 12px!important;font-size:13px}
 .tbl.ck{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto 3.4em}.tbl.ck>span:nth-child(2),.tbl.ck>span:last-child{text-align:end}
+.tbl.mx{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,.7fr))}.tbl.mx>span:not(:first-child){text-align:end}
 .tbl.ts{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) 5.6em;cursor:pointer}
 .rx{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));border:1px solid var(--line);margin:10px 0}
 .rx div{padding:8px 10px;border-right:1px solid var(--line)}.rx div:last-child{border-right:0}
@@ -73,11 +74,13 @@ nav.tab{background:var(--card)!important;backdrop-filter:none!important}
 .helpbtn{border-radius:4px!important}
 .result .rsc{font-size:52px!important;font-weight:600!important}
 .tbl .num small{display:inline}
-@media(max-width:420px){.tbl{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,.75fr) auto;gap:8px}.tbl.ck{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.tbl.ck>span:last-child{display:none}.tbl.ts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 5em}.tbl.ts>span:nth-child(3){display:none}.tbl .num small.chip,.tbl small.chip{margin-top:2px}}
+@media(max-width:420px){.tbl.mx{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,.62fr));gap:4px}.tbl.mx>span:nth-child(3){display:block!important}.tbl{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,.75fr) auto;gap:8px}.tbl.ck{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.tbl.ck>span:last-child{display:none}.tbl.ts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 5em}.tbl.ts>span:nth-child(3){display:none}.tbl .num small.chip,.tbl small.chip{margin-top:2px}}
 </style>
 <style>
 /* prescription concept v2: square gothic, boxed form rules */
 @font-face{font-family:"RxGothic";src:url("fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-500.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-600.woff2") format("woff2");font-weight:600 800;font-display:swap}
 @font-face{font-family:"RxGothic";src:url("fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
 :root{--bg:light-dark(#efefec,#0e0f10);--card:light-dark(#ffffff,#161718);--ink:light-dark(#111111,#ededed);--mute:light-dark(#585c61,#9ca0a5);--line:light-dark(#c9c9c4,#34363a);--soft:light-dark(#f0f0ec,#1f2022);--rx:light-dark(#111,#d8d8d8)}
 body{font-family:"RxGothic","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
@@ -267,8 +270,17 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   </div>
 
   <div class="pane" id="p-money">
+    <div class="card" style="--c:var(--money)">
+      <div class="sec"><h2>거래내역으로 자동 정리</h2><span class="small">무료 · 기기 안에서만</span></div>
+      <p class="small">은행·카드 앱에서 받은 거래내역 파일이나 뱅크샐러드 '데이터 내보내기' 파일을 넣으면 수입·고정지출·생활비·저축을 월별로 나눠 채워요. 거래 내역은 저장하지 않고 월별 합계만 남겨요.</p>
+      <label class="btn2 filebtn">거래내역 파일 넣기 (CSV · 엑셀)<input type="file" id="mxFile" accept=".csv,.xlsx,.xls,.html,.htm,.txt,text/csv" hidden></label>
+      <label class="l" for="mxSms">또는 카드·은행 문자 붙여넣기</label>
+      <textarea id="mxSms" placeholder="[Web발신] ○○카드 승인 12,000원 12/19 13:20 스타벅스 …&#10;여러 개를 한꺼번에 붙여넣어도 돼요"></textarea>
+      <button class="btn2" type="button" id="mxSmsGo">문자로 정리하기</button>
+      <div id="mxPreview" style="margin-top:10px"></div>
+    </div>
     <form class="card" id="fMoney" style="--c:var(--money)">
-      <div class="grp"><h3>한 달 돈 기록</h3><div class="small">단위는 만원. 월급날 한 번이면 충분해요.</div></div>
+      <div class="grp"><h3>직접 입력</h3><div class="small">단위는 만원. 자동 정리한 달도 여기서 고칠 수 있어요.</div></div>
       <label class="l" for="mMonth">월</label><input type="month" id="mMonth">
       <div class="row2"><div><label class="l" for="mIncome">실수령</label><input type="number" id="mIncome" inputmode="numeric" min="0"></div><div><label class="l" for="mFixed">고정지출</label><input type="number" id="mFixed" inputmode="numeric" min="0" placeholder="월세·보험·대출"></div></div>
       <div class="row2"><div><label class="l" for="mVar">생활비</label><input type="number" id="mVar" inputmode="numeric" min="0" placeholder="식비·쇼핑"></div><div><label class="l" for="mSave">저축·투자</label><input type="number" id="mSave" inputmode="numeric" min="0"></div></div>
@@ -326,7 +338,7 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <div class="card">
     <div class="sec"><h2>건강검진</h2><span class="small">2년마다 · 국가건강검진</span></div>
     <div id="ckBox"></div>
-    <div class="row2" style="margin-top:10px"><label class="btn2 filebtn">결과지 PDF 넣기<input type="file" id="ckFile" accept="application/pdf,.pdf,image/*" hidden></label><button class="btn2" type="button" id="ckManual">직접 입력</button></div>
+    <div class="row2" style="margin-top:10px"><label class="btn2 filebtn">결과지 PDF·사진 넣기<input type="file" id="ckFile" accept="application/pdf,.pdf,image/*" hidden></label><button class="btn2" type="button" id="ckManual">직접 입력</button></div>
     <div class="small" id="ckStatus" style="margin-top:8px"></div>
   </div>
   <div class="card">
@@ -378,7 +390,7 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <div class="card"><h2>요일별 마음 점수</h2><div class="bars" id="dow"></div></div>
   <div class="card" style="--c:var(--money)"><h2>돈</h2><div class="kp" id="moneyKpi"></div>
     <div class="legend"><span style="--c:var(--work)">고정지출</span><span style="--c:var(--rel)">생활비</span><span style="--c:var(--health)">저축·투자</span><span style="--c:var(--money)">남은 돈</span></div>
-    <div class="bars" id="moneyBars"></div><div id="moneySignals"></div></div>
+    <div class="bars" id="moneyBars"></div><div id="moneyCats"></div><div id="moneySignals"></div></div>
   <div class="card"><h2>성장</h2><div class="small" style="margin-top:2px">월별 시간</div><div class="bars" id="growthBars"></div><div class="small" style="margin-top:12px">분야 균형</div><div class="bars wide" id="catBars"></div></div>
 </section>
 
@@ -608,6 +620,7 @@ function renderMoney(){const m=months(),six=m.slice(-6);
   const out=[],L=six[six.length-1],P=six[six.length-2];
   if(L){const rate=L.saving/L.income*100;out.push(rate<20?['var(--money)',`저축률 ${Math.round(rate)}%`,'흔히 쓰는 기준은 실수령의 20~30%예요.']:['var(--health)',`저축률 ${Math.round(rate)}%, 잘하고 있어요`,'비율을 유지하는 게 금액보다 중요해요.']);
     if(P&&L.variable>P.variable*1.15)out.push(['var(--rel)','생활비가 늘었어요',`${+P.month.slice(5)}월 ${man(P.variable)} → ${+L.month.slice(5)}월 ${man(L.variable)}`]);}
+  {const C=[...m].reverse().find(x=>x.cats&&Object.keys(x.cats).length);$('#moneyCats').innerHTML=C?`<div class="small" style="margin-top:10px">${+C.month.slice(5)}월 지출 분류 (자동 정리)</div><div class="bars wide">`+(()=>{const e=Object.entries(C.cats),mx=Math.max(...e.map(x=>x[1]),1);return e.slice(0,8).map(([k,v])=>bar(k.replace('고정·',''),v/mx*100,v+'만',/^고정/.test(k)?'var(--work)':'var(--rel)')).join('')})()+'</div>':''}
   $('#moneySignals').innerHTML=sigHTML(out);if(!$('#mMonth').value)$('#mMonth').value=THISM}
 
 function renderGrowth(){const g=data().growth,now=new Date(),ms=[];for(let k=5;k>=0;k--)ms.push(ym(new Date(now.getFullYear(),now.getMonth()-k,1)));
@@ -989,7 +1002,7 @@ $('#sexSel').addEventListener('change',e=>{setSetting('sex',e.target.value);rend
 
 /* ---------- checkup UI ---------- */
 function renderCheckup(){const c=latestCk()||checkups().slice(-1)[0],all=checkups();
-  if(!c){$('#ckBox').innerHTML='<p class="mute" style="margin:4px 0">국가건강검진 결과지 PDF를 넣으면 혈압, 혈당, 콜레스테롤, 간·신장 수치를 읽어서 건강 점수에 반영해요.</p>';return}
+  if(!c){$('#ckBox').innerHTML='<p class="mute" style="margin:4px 0">국가건강검진 결과지 PDF나 사진을 넣으면 혈압, 혈당, 콜레스테롤, 간·신장 수치를 읽어서 건강 점수에 반영해요. 파일은 이 기기 밖으로 나가지 않고, 숫자 항목만 저장해요(이름·주민번호 등은 저장하지 않아요).</p>';return}
   const j=judge(c),prev=all[all.length-2],sc=ckScore(c);
   $('#ckBox').innerHTML=`<div class="rx"><div><span>검진일</span><b>${esc(c.date)}</b></div><div><span>검진 점수</span><b>${sc??'–'}</b></div><div><span>질환의심</span><b style="color:${Object.values(j).includes(2)?RED:'inherit'}">${Object.values(j).filter(x=>x===2).length}개</b></div></div>
    <div class="tbl thead ck"><span>항목</span><span>결과</span><span>판정</span><span>지난번</span></div>`+CHK.filter(f=>c.v?.[f.k]!=null&&c.v[f.k]!=='').map(f=>{const jj=j[f.k],pv=prev?.v?.[f.k];
@@ -1008,41 +1021,106 @@ function saveCheckup(){const v={};CHK.forEach(f=>{const x=$('#ck_'+f.k).value;if
   put('checkups',cur.id,{date:$('#ck_date').value||TODAY,v,ts:Date.now()});toast('검진 결과 저장');closeSheet();render()}
 $('#ckManual').addEventListener('click',()=>openCheckupForm({},TODAY,''));
 
-/* PDF reading: on device with pdf.js; scanned files fall back to Gemini (with key) or manual entry */
-let pdfjsP=null;
-function loadPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
-  pdfjsP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    s.onload=()=>{try{const w=URL.createObjectURL(new Blob(['importScripts("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js")'],{type:'text/javascript'}));window.pdfjsLib.GlobalWorkerOptions.workerSrc=w}catch(e){}res(window.pdfjsLib)};
-    s.onerror=()=>{pdfjsP=null;rej(new Error('PDF 읽기 도구를 불러오지 못했어요'))};document.head.appendChild(s)});return pdfjsP}
-async function pdfText(buf){const lib=await loadPdfjs();const doc=await lib.getDocument({data:buf,isEvalSupported:false}).promise;let out='';
-  for(let p=1;p<=Math.min(doc.numPages,12);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),rows={};
-    tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push([it.transform[4],it.str])});
-    out+=Object.keys(rows).sort((a,b)=>b-a).map(y=>rows[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ')).join('\n')+'\n'}
-  return out}
 function parseCheckup(t){const v={},T=t.replace(/[ \t]+/g,' ');
   const dm=T.match(/(?:검진일|수검일|검사일|검진\s*일자)[^0-9]{0,12}(20\d{2})[.\-/년\s]+(\d{1,2})[.\-/월\s]+(\d{1,2})/)||T.match(/(20\d{2})[.\-/년]\s?(\d{1,2})[.\-/월]\s?(\d{1,2})/);
   const date=dm?`${dm[1]}-${pad(+dm[2])}-${pad(+dm[3])}`:'';
-  const bp=T.match(/혈압[^0-9]{0,20}(\d{2,3})\s*\/\s*(\d{2,3})/);if(bp){v.sbp=+bp[1];v.dbp=+bp[2]}
+  const bp=T.match(/혈압[^0-9]{0,20}(\d{2,3})\s*\/\s*(\d{2,3})/);if(bp){if(+bp[1]>=70&&+bp[1]<=250)v.sbp=+bp[1];if(+bp[2]>=40&&+bp[2]<=150)v.dbp=+bp[2]}
   CHK.forEach(f=>{if(v[f.k]!=null)return;const m=f.re.exec(T);if(!m)return;const after=T.slice(m.index+m[0].length,m.index+m[0].length+90);
     if(f.txt){const w=after.match(/약양성|음성|양성|\(\s*[-±+]\s*\)|[±]/);if(w)v[f.k]=/약양성|±/.test(w[0])?'약양성':/음성|-/.test(w[0])?'음성':'양성';return}
-    const nums=[...after.matchAll(/(\d{1,4}(?:\.\d+)?)/g)].map(x=>+x[1]).filter(n=>n>=f.min&&n<=f.max);if(nums.length)v[f.k]=nums[0]});
+    const nums=[...after.matchAll(/(\d{1,4}(?:\.\d{1,2})?)/g)].map(x=>+x[1]).filter(n=>n>=f.min&&n<=f.max);if(nums.length)v[f.k]=nums[0]});
   return {v,date}}
-async function geminiRead(file){const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
-  const keys=CHK.map(f=>`${f.k}(${f.n}${f.u?', '+f.u:''})`).join(', ');
-  const body={contents:[{role:'user',parts:[{inline_data:{mime_type:file.type||'application/pdf',data:b64}},{text:`이 한국 건강검진 결과지에서 수검자의 측정값만 JSON으로 뽑아줘. 키: date(YYYY-MM-DD 검진일), ${keys}. 숫자는 숫자로, up은 "음성"|"약양성"|"양성". 참고치나 기준값이 아니라 본인 결과만. 없는 항목은 빼.`}]}],generationConfig:{responseMimeType:'application/json'}};
-  const r=await fetch(GURL+'models/'+encodeURIComponent(gemModel)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gemKey},body:JSON.stringify(body)});
-  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);const o=JSON.parse((j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join(''));
-  const v={};CHK.forEach(f=>{if(o[f.k]!=null&&o[f.k]!=='')v[f.k]=f.txt?String(o[f.k]):+o[f.k]});return {v,date:/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:''}}
-let lastFile=null;
-$('#ckFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;lastFile=f;const st=$('#ckStatus');
-  try{let res={v:{},date:''};
-    if(/pdf/.test(f.type)||/\.pdf$/i.test(f.name)){st.textContent='PDF를 읽는 중… (기기 안에서만 처리돼요)';const txt=await pdfText(await f.arrayBuffer());res=parseCheckup(txt)}
-    const n=Object.keys(res.v).length;
-    if(n){st.textContent='';openCheckupForm(res.v,res.date,`PDF에서 ${n}개 항목을 읽었어요.`)}
-    else{st.innerHTML=`글자를 읽을 수 없는 파일이에요(스캔본이나 사진). ${gemKey&&gemModel?'<button class="btn2" type="button" id="ckGem">Gemini로 읽기 (파일이 Google로 전송돼요)</button>':'상담 탭에서 Gemini 키를 연결하면 사진·스캔본도 읽을 수 있어요.'} <button class="btn2" type="button" id="ckMan2">직접 입력</button>`;
-      $('#ckMan2').onclick=()=>{st.textContent='';openCheckupForm({},res.date,'')};if($('#ckGem'))$('#ckGem').onclick=ckGemini}}
-  catch(err){st.innerHTML=`읽지 못했어요: ${esc(err.message)}. ${gemKey&&gemModel?'<button class="btn2" type="button" id="ckGem">Gemini로 읽기</button>':''} <button class="btn2" type="button" id="ckMan2">직접 입력</button>`;$('#ckMan2').onclick=()=>{st.textContent='';openCheckupForm({},'','')};if($('#ckGem'))$('#ckGem').onclick=ckGemini}});
-async function ckGemini(){const st=$('#ckStatus');st.textContent='Gemini가 읽는 중…';try{const r=await geminiRead(lastFile);st.textContent='';openCheckupForm(r.v,r.date,`Gemini가 ${Object.keys(r.v).length}개 항목을 읽었어요.`)}catch(e){st.textContent='Gemini 읽기 실패: '+netErr(e.message)}}
+/* PDF and photo reading: everything runs on this device with bundled libraries; nothing is uploaded */
+const VEND=p=>new URL('vendor/'+p,location.href).href;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('도구를 불러오지 못했어요'));document.head.appendChild(s)});
+let pdfjsP=null,tessP=null;
+function loadPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return pdfjsP||(pdfjsP=loadScript(VEND('pdfjs/pdf.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=VEND('pdfjs/pdf.worker.min.js');return window.pdfjsLib}).catch(e=>{pdfjsP=null;throw e}))}
+function loadTess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return tessP||(tessP=loadScript(VEND('tesseract/tesseract.min.js')).then(()=>window.Tesseract).catch(e=>{tessP=null;throw e}))}
+async function ocrCanvases(canvases,st){const T=await loadTess();
+  const w=await T.createWorker('kor',1,{workerPath:VEND('tesseract/worker.min.js'),corePath:VEND('tesseract/core/'),langPath:VEND('tesseract/lang/'),workerBlobURL:false,gzip:true,cacheMethod:'none',
+    logger:m=>{if(m.status==='recognizing text')st(`글자 인식 중… ${Math.round(m.progress*100)}%`);else if(/loading|initializ/.test(m.status))st('글자 인식 도구 준비 중… (처음 한 번은 조금 걸려요)')}});
+  let out='';try{for(const c of canvases){const r=await w.recognize(c);out+=r.data.text+'\n'}}finally{await w.terminate()}return out}
+async function pdfDoc(buf){const lib=await loadPdfjs();return lib.getDocument({data:buf,isEvalSupported:false}).promise}
+async function pdfText(doc){let out='';for(let p=1;p<=Math.min(doc.numPages,12);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),rows={};
+    tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push([it.transform[4],it.str])});
+    out+=Object.keys(rows).sort((a,b)=>b-a).map(y=>rows[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' ')).join('\n')+'\n'}return out}
+async function pdfCanvases(doc){const cs=[];for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:2.2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;cs.push(c)}return cs}
+async function imgCanvas(file){const bmp=await createImageBitmap(file),k=Math.min(1,2400/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c}
+$('#ckFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const stEl=$('#ckStatus'),st=t=>stEl.textContent=t;
+  try{let txt='',how='';
+    if(/pdf/.test(f.type)||/\.pdf$/i.test(f.name)){st('PDF를 읽는 중… (이 기기 안에서만 처리돼요)');const doc=await pdfDoc(await f.arrayBuffer());txt=await pdfText(doc);how='PDF 글자';
+      if(Object.keys(parseCheckup(txt).v).length<3){st('스캔본이라 글자 인식(OCR)으로 읽어요…');txt=await ocrCanvases(await pdfCanvases(doc),st);how='글자 인식(OCR)'}}
+    else if(/^image\//.test(f.type)){st('사진에서 글자를 인식하는 중…');txt=await ocrCanvases([await imgCanvas(f)],st);how='글자 인식(OCR)'}
+    else throw new Error('PDF나 사진 파일만 읽을 수 있어요');
+    const res=parseCheckup(txt);txt='';const n=Object.keys(res.v).length;st('');
+    openCheckupForm(res.v,res.date,n?`${how}로 ${n}개 항목을 읽었어요. ${how==='글자 인식(OCR)'?'사진·스캔본은 숫자를 잘못 읽을 수 있으니 결과지와 꼭 하나씩 비교해주세요.':''}`:'읽은 항목이 없어요. 결과지를 보고 직접 입력해주세요.')}
+  catch(err){stEl.innerHTML=`읽지 못했어요: ${esc(err.message)} <button class="btn2" type="button" id="ckMan2">직접 입력</button>`;$('#ckMan2').onclick=()=>{stEl.textContent='';openCheckupForm({},'','')}}});
+
+/* ---------- money: bank/card files and card SMS, categorized on device ---------- */
+const MCAT=[
+ ['transfer',/카드\s*대금|카드\s*결제|결제\s*대금|내\s*계좌|본인\s*이체|계좌\s*간|자동\s*이체.*카드|선결제/],
+ ['saving',/적금|예금|청약|저축|증권|투자|펀드|연금\s*저축|IRP|ISA|주식/i],
+ ['income',/급여|보수|월급|봉급|상여|성과급|수당|교육청|교육지원청|연말정산\s*환급|이자\s*입금/],
+ ['고정·주거',/관리비|월세|임대료|전기|가스|수도|도시가스|아파트/],
+ ['고정·통신',/통신|SKT|SK텔레콤|KT\b|LG\s*U|유플러스|알뜰폰|인터넷|휴대폰/i],
+ ['고정·보험',/보험|생명|화재|손해|공제회/],
+ ['고정·대출',/대출|이자|원리금|상환/],
+ ['고정·구독',/넷플릭스|NETFLIX|유튜브|YOUTUBE|멜론|스포티파이|디즈니|티빙|웨이브|쿠팡\s*와우|구독|정기\s*결제|애플|APPLE|GOOGLE\s*PLAY/i],
+ ['식비',/식당|배달|배민|배달의민족|요기요|쿠팡이츠|카페|커피|스타벅스|이디야|투썸|메가커피|빽다방|편의점|GS25|CU\b|씨유|세븐일레븐|이마트24|마트|이마트|홈플러스|롯데마트|하나로|베이커리|파리바게뜨|뚜레쥬르|김밥|치킨|피자|맥도날드|버거|식품|반찬|정육|과일/i],
+ ['교통',/택시|카카오\s*T|티머니|버스|지하철|코레일|KTX|SRT|주유|에너지|칼텍스|S-?OIL|오일뱅크|하이패스|주차|톨게이트/i],
+ ['쇼핑',/쿠팡|11번가|G마켓|지마켓|옥션|무신사|네이버\s*페이|SSG|신세계|올리브영|다이소|백화점|아울렛|위메프|티몬|29CM|에이블리|지그재그/i],
+ ['의료',/병원|의원|약국|치과|한의원|안과|피부과|정형외과|내과|검진/],
+ ['문화·여가',/CGV|메가박스|롯데시네마|공연|티켓|인터파크|여행|호텔|숙박|에어비앤비|야놀자|여기어때|항공|헬스|필라테스|요가|골프/i],
+ ['교육·자기계발',/교보|예스24|YES24|알라딘|영풍|서점|강의|클래스|인프런|학원|연수|교재|도서/i],
+ ['경조사·선물',/축의|부의|경조|선물|꽃집|카카오\s*선물/],
+ ['기타',/.*/]];
+const BSMAP={'식비':'식비','카페/간식':'식비','술/유흥':'식비','교통':'교통','자동차':'교통','쇼핑':'쇼핑','생활':'쇼핑','패션/미용':'쇼핑','뷰티/미용':'쇼핑','의료/건강':'의료','문화/여가':'문화·여가','여행/숙박':'문화·여가','교육/학습':'교육·자기계발','경조/선물':'경조사·선물','주거/통신':'고정·주거','보험':'고정·보험','금융':'고정·대출','저축/투자':'saving','이체':'transfer','카드대금':'transfer'};
+function classify(desc,catHint,isIn){const t=String(desc||'')+' '+String(catHint||'');
+  for(const k in BSMAP)if(catHint&&String(catHint).includes(k))return BSMAP[k];
+  if(isIn){if(MCAT[0][1].test(t)||MCAT[1][1].test(t))return 'transfer';return 'income'}
+  for(const [k,re] of MCAT){if(k==='income')continue;if(re.test(t))return k}return '기타'}
+const bucketOf=c=>c==='income'?'income':c==='saving'?'saving':c==='transfer'?null:/^고정/.test(c)?'fixed':'variable';
+function decodeText(buf){let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>3){try{t=new TextDecoder('euc-kr').decode(buf)}catch(e){}}return t.replace(/^\uFEFF/,'')}
+function csvRows(t){const d=(t.split('\n')[0].match(/\t/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?'\t':',',rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f=''}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+function htmlRows(t){const doc=new DOMParser().parseFromString(t,'text/html');return [...doc.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim()))}
+async function xlsxRows(buf){await loadScript(VEND('jszip.min.js')).catch(()=>{});if(!window.JSZip)throw new Error('엑셀 읽기 도구를 불러오지 못했어요');const z=await JSZip.loadAsync(buf);
+  const ssx=z.file('xl/sharedStrings.xml'),ss=ssx?[...new DOMParser().parseFromString(await ssx.async('string'),'application/xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(x=>x.textContent).join('')):[];
+  const sheets=Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n));let all=[];
+  for(const n of sheets){const x=new DOMParser().parseFromString(await z.file(n).async('string'),'application/xml'),rows=[];
+    for(const r of x.getElementsByTagName('row')){const row=[];for(const c of r.getElementsByTagName('c')){const ref=c.getAttribute('r')||'',col=ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1,tp=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent??c.getElementsByTagName('t')[0]?.textContent??'';
+      row[col<0?row.length:col]=tp==='s'?ss[+v]:v}rows.push([...row].map(v=>v??''))}
+    if(rows.length>all.length)all=rows}return all}
+const xlDate=v=>{const n=+v;if(n>30000&&n<80000){const d=new Date(Date.UTC(1899,11,30)+n*864e5);return ymd(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}const m=String(v).match(/(20\d{2})[.\-/년\s]*(\d{1,2})[.\-/월\s]*(\d{1,2})/);return m?`${m[1]}-${pad(+m[2])}-${pad(+m[3])}`:null};
+const money=v=>{const s=String(v??'').replace(/[,원\s₩]/g,'');if(!s||!/^[-+]?\d+(\.\d+)?$/.test(s))return null;return +s};
+function txFromRows(rows){const H=/날짜|일자|거래일|이용일|승인일|일시|사용일/,D=/내용|적요|가맹점|거래처|이용하신|사용처|기재|상호|메모|받는분|보낸분/,A=/^금액$|이용금액|거래금액|결제금액|승인금액|사용금액|금액\(원\)/,O=/출금|찾으신|지출액|인출/,I=/입금|맡기신|수입액/,TY=/^타입$|구분|입출금|거래구분/,CA=/대분류|카테고리|분류/;
+  let hi=rows.findIndex(r=>r.some(c=>H.test(c))&&r.some(c=>A.test(c)||O.test(c)||I.test(c)));if(hi<0)throw new Error('날짜·금액 열을 찾지 못했어요');
+  const h=rows[hi].map(c=>String(c).trim()),idx=re=>h.findIndex(c=>re.test(c));
+  const di=idx(H),des=h.map((c,i)=>D.test(c)?i:-1).filter(i=>i>=0),ai=idx(A),oi=idx(O),ii=idx(I),ti=idx(TY),ci=idx(CA),tx=[];
+  rows.slice(hi+1).forEach(r=>{const date=xlDate(r[di]);if(!date)return;const desc=des.map(i=>r[i]||'').join(' '),type=ti>=0?String(r[ti]):'',cat=ci>=0?r[ci]:'';
+    let amt=null,isIn=false;
+    if(oi>=0||ii>=0){const o=money(r[oi]),i=money(r[ii]);if(i)({amt,isIn}={amt:i,isIn:true});else if(o)amt=o}
+    else{const a=money(r[ai]);if(a==null)return;amt=Math.abs(a);isIn=/수입|입금/.test(type)||(a>0&&/^[+]/.test(String(r[ai]).trim()));if(/지출|출금/.test(type))isIn=false;if(a<0)isIn=false;if(/이체/.test(type)&&!/수입|지출/.test(type)){if(MCAT[1][1].test(desc+' '+cat)||/저축|투자/.test(cat)){tx.push({date,desc:String(desc),amt,isIn:false,cat:'saving'})}return}}
+    if(!amt||/취소/.test(type+desc))return;tx.push({date,desc:String(desc),amt,isIn,cat:classify(desc,/이체/.test(type)?'이체':cat,isIn)})});
+  return tx}
+function txFromSms(t){const tx=[],Y=new Date().getFullYear();t.split(/\n(?=\[|\S*카드|\S*은행)|\n{2,}/).forEach(m=>{const a=m.match(/([\d,]{2,})\s*원/);if(!a)return;const amt=money(a[1]);if(!amt||/취소|거절/.test(m))return;
+  const d=m.match(/(\d{1,2})\/(\d{1,2})/),date=d?`${Y}-${pad(+d[1])}-${pad(+d[2])}`:TODAY,isIn=/입금/.test(m)&&!/출금|승인/.test(m);
+  const desc=m.replace(/\[.*?\]|[\d,]+\s*원|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}|승인|일시불|누적[\d,]*원?|잔액[\d,]*원?|\(\d+\)|\*+/g,' ').replace(/\s+/g,' ').trim();
+  tx.push({date,desc,amt,isIn,cat:classify(desc,'',isIn)})});return tx}
+function summarize(tx){const M={};tx.forEach(t=>{const m=t.date.slice(0,7),b=bucketOf(t.cat);if(!b)return;const o=M[m]=M[m]||{income:0,fixed:0,variable:0,saving:0,cats:{},n:0};o[b]+=t.amt;o.n++;if(b==='fixed'||b==='variable')o.cats[t.cat]=(o.cats[t.cat]||0)+t.amt});
+  return Object.entries(M).sort((a,b)=>a[0]<b[0]?-1:1).map(([m,o])=>({month:m,n:o.n,income:Math.round(o.income/1e4),fixed:Math.round(o.fixed/1e4),variable:Math.round(o.variable/1e4),saving:Math.round(o.saving/1e4),cats:Object.fromEntries(Object.entries(o.cats).map(([k,v])=>[k,Math.round(v/1e4)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]))}))}
+let pendingMoney=null;
+function showMoneyPreview(sum,src){pendingMoney=sum;const el=$('#mxPreview');if(!sum.length){el.innerHTML='<p class="small">정리할 거래를 찾지 못했어요.</p>';return}
+  el.innerHTML=`<p class="small">${esc(src)}에서 ${sum.reduce((a,x)=>a+x.n,0)}건을 정리했어요. 거래 내역 자체는 저장하지 않고 월별 합계만 저장해요. 카드대금·내 계좌 이체는 중복이라 뺐어요.</p>
+   <div class="tbl thead mx"><span>월</span><span>수입</span><span>고정</span><span>생활비</span><span>저축</span></div>`+sum.map(x=>`<div class="tbl mx"><span><b>${esc(x.month)}</b><small>${esc(Object.entries(x.cats).filter(c=>!/^고정/.test(c[0])).slice(0,3).map(c=>c[0]+' '+c[1]+'만').join(' · '))}</small></span><span class="num">${x.income}</span><span class="num">${x.fixed}</span><span class="num">${x.variable}</span><span class="num">${x.saving}</span></div>`).join('')+
+   `<p class="small">단위 만원. 이미 적어둔 달은 덮어쓰고, 목표 금액은 유지해요.</p><button class="btn2" type="button" id="mxSave" style="background:var(--ink);color:var(--bg)">이 내용으로 저장</button>`;
+  $('#mxSave').onclick=()=>{pendingMoney.forEach(x=>{const old=S.money.find(o=>o.month===x.month);put('money',x.month,{month:x.month,income:x.income,fixed:x.fixed,variable:x.variable,saving:x.saving,goal:old?.goal||0,cats:x.cats,auto:true,ts:Date.now()})});toast(`${pendingMoney.length}개월 저장`);el.innerHTML='';pendingMoney=null}}
+$('#mxFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const el=$('#mxPreview');el.innerHTML='<p class="small">이 기기 안에서 정리하는 중…</p>';
+  try{const buf=await f.arrayBuffer(),u8=new Uint8Array(buf.slice(0,8));let rows;
+    if(u8[0]===0xD0&&u8[1]===0xCF)throw new Error('암호가 걸린 엑셀이거나 옛날 .xls 형식이에요. 엑셀·구글 시트에서 열어 CSV나 암호 없는 .xlsx로 저장한 뒤 넣어주세요');
+    if(u8[0]===0x50&&u8[1]===0x4B)rows=await xlsxRows(buf);else{const t=decodeText(buf);rows=/<table/i.test(t)?htmlRows(t):csvRows(t)}
+    showMoneyPreview(summarize(txFromRows(rows)),f.name)}catch(err){el.innerHTML=`<p class="small" style="color:var(--rel)">${esc(err.message)}</p>`}});
+$('#mxSmsGo').addEventListener('click',()=>{const t=$('#mxSms').value.trim();if(!t)return;showMoneyPreview(summarize(txFromSms(t)),'붙여넣은 문자');$('#mxSms').value=''});
 
 /* ---------- help / crisis ---------- */
 function trusted(){return {name:setting('tName')||'',phone:setting('tPhone')||''}}
@@ -1105,6 +1183,7 @@ function expertReport(){
     if(met.length>=5&&alone/met.length>=.5)add('rel',1,'혼자 보낸 날이 많아요',`${met.length}일 중 ${alone}일`,'가까운 사람과의 짧은 통화나 식사 약속을 주 1회 잡아보세요.',REF.social)}
   /* money */
   const m=months(),L=m[m.length-1];if(L&&L.income){const rate=L.saving/L.income*100;if(rate<10)add('money',2,`저축률 ${Math.round(rate)}%`,`${L.month} 기록`,'월급날 자동이체로 실수령의 10%부터 먼저 떼어두세요.','');else if(rate<20)add('money',1,`저축률 ${Math.round(rate)}%`,`${L.month} 기록`,'자동이체 금액을 실수령의 20% 쪽으로 조금씩 올려보세요.','');else strengths.push(`저축률 ${Math.round(rate)}%`)}
+  {const C=[...m].reverse().find(x=>x.cats);if(C){const v=Object.entries(C.cats).filter(x=>!/^고정/.test(x[0])&&x[0]!=='saving'),tot=v.reduce((a,x)=>a+x[1],0);if(v[0]&&tot&&v[0][1]/tot>=.35)add('money',1,`생활비 중 ${v[0][0]} 비중 ${Math.round(v[0][1]/tot*100)}%`,`${C.month} 자동 정리 기준 ${v[0][1]}만원`,`${v[0][0]}에 주간 예산을 정해보세요.`,'')}}
   /* area strengths */
   AREAS.forEach(([k,n])=>{if(s[k]!=null&&s[k]>=75)strengths.push(`${n} 영역 ${s[k]}점`)});
   /* correlations */
