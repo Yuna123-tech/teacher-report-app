@@ -284,8 +284,8 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
       <ol class="ol">
         <li>Play 스토어에서 <b>MacroDroid</b>를 설치해요(무료 버전으로 충분해요).</li>
         <li>매크로 추가 → 트리거: <b>SMS 수신</b> → 모든 번호, 내용 '포함': <b>원</b></li>
-        <li>액션: <b>파일에 쓰기</b> → 파일 이름 <b>카드문자.txt</b>, '추가(append)' 선택, 내용에 <b>---</b> 한 줄 뒤 <b>{sms_message}</b></li>
-        <li>카드사 앱 알림으로만 오면 트리거를 <b>알림 수신</b>(카드사 앱 선택)으로 하나 더 만들어요.</li>
+        <li>액션: <b>파일에 쓰기</b> → 파일 이름 <b>카드문자.txt</b>, '추가(append)' 선택, 내용에 <b>---</b> 한 줄, 그 아래 줄 맨 앞에 내용 칸 옆 <b>…</b> 버튼으로 <b>오늘 날짜</b>를 넣고 이어서 <b>{sms_message}</b></li>
+        <li>카드사 앱 알림으로만 오면 매크로를 하나 더 만들어요. 트리거 <b>알림 → 알림 수신</b> → 카드사 앱 선택, 내용 '포함': <b>원</b>. 액션은 같은 파일에 <b>---</b>, 날짜, <b>{not_title} {not_text}</b>. 처음에 MacroDroid에 알림 접근 권한을 허용해야 해요.</li><li>같은 결제가 문자와 앱 알림으로 둘 다 오는 카드는 한쪽만 켜야 두 번 잡히지 않아요. 카드사 앱 설정에서 알림에 금액이 보이도록 해두세요.</li>
         <li>월말에 앱에서 '거래내역 파일 넣기' → 카드문자.txt 선택 → 저장. 같은 파일을 다시 넣어도 그달 합계를 다시 계산해서 중복되지 않아요.</li>
       </ol>
       <p class="small">더 간단한 방법: 뱅크샐러드 같은 가계부 앱이 이미 모아둔 내역을 한 달에 한 번 '데이터 내보내기'로 받아 넣는 거예요.</p>
@@ -1115,8 +1115,8 @@ function txFromRows(rows){const H=/날짜|일자|거래일|이용일|승인일|�
     if(!amt||/취소/.test(type+desc))return;tx.push({date,desc:String(desc),amt,isIn,cat:classify(desc,/이체/.test(type)?'이체':cat,isIn)})});
   return tx}
 function txFromSms(t){const tx=[],now=new Date(),Y=now.getFullYear();t.replace(/\r/g,'').split(/\n-{3,}\n|\n(?=\[)|\n{2,}/).forEach(m=>{const a=m.match(/([\d,]{2,})\s*원/);if(!a)return;const amt=money(a[1]);if(!amt||/취소|거절/.test(m))return;
-  const d=m.match(/(\d{1,2})\/(\d{1,2})/),yy=d&&+d[1]>now.getMonth()+1?Y-1:Y,date=d?`${yy}-${pad(+d[1])}-${pad(+d[2])}`:TODAY,isIn=/입금/.test(m)&&!/출금|승인/.test(m);
-  const desc=m.replace(/\[.*?\]|[\d,]+\s*원|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}|승인|일시불|누적[\d,]*원?|잔액[\d,]*원?|\(\d+\)|\*+/g,' ').replace(/\s+/g,' ').trim();
+  const fd=m.match(/(20\d{2})[.\-/년\s]+(\d{1,2})[.\-/월\s]+(\d{1,2})/),d=fd?null:m.match(/(\d{1,2})\/(\d{1,2})/),yy=d&&+d[1]>now.getMonth()+1?Y-1:Y,date=fd?`${fd[1]}-${pad(+fd[2])}-${pad(+fd[3])}`:d?`${yy}-${pad(+d[1])}-${pad(+d[2])}`:TODAY,isIn=/입금/.test(m)&&!/출금|승인/.test(m);
+  const desc=m.replace(/\[.*?\]|20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}|[\d,]+\s*원|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}|승인|일시불|누적[\d,]*원?|잔액[\d,]*원?|\(\d+\)|\*+/g,' ').replace(/\s+/g,' ').trim();
   tx.push({date,desc,amt,isIn,cat:classify(desc,'',isIn)})});return tx}
 function summarize(tx){const M={};tx.forEach(t=>{const m=t.date.slice(0,7),b=bucketOf(t.cat);if(!b)return;const o=M[m]=M[m]||{income:0,fixed:0,variable:0,saving:0,cats:{},n:0};o[b]+=t.amt;o.n++;if(b==='fixed'||b==='variable')o.cats[t.cat]=(o.cats[t.cat]||0)+t.amt});
   return Object.entries(M).sort((a,b)=>a[0]<b[0]?-1:1).map(([m,o])=>({month:m,n:o.n,income:Math.round(o.income/1e4),fixed:Math.round(o.fixed/1e4),variable:Math.round(o.variable/1e4),saving:Math.round(o.saving/1e4),cats:Object.fromEntries(Object.entries(o.cats).map(([k,v])=>[k,Math.round(v/1e4)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]))}))}
