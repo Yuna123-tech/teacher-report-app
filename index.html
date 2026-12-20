@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3f3f1">
 <title>나의 교사 리포트</title>
 <meta name="claude:search" content="교사가 자기 삶을 기록하고 분석하는 개인 앱. 건강검진 결과지 PDF를 읽어 판정기준으로 반영하고, 검사 점수의 추세와 의미 있는 변화를 보여준다. PHQ-9, GAD-7, WHO-5, PSS-10, 코펜하겐 번아웃, 외로움, 재정 웰빙 같은 공인 검사를 출처와 함께 제공하고, 위기 신호가 보이면 109 등 도움받을 곳을 보여준다. 매일 마음·건강·관계·일을 탭 몇 번으로 체크인하고, 월별 돈과 성장 활동을 기록하면 여섯 영역의 인생 균형 휠, 영역별 추세, 나만의 패턴을 보여준다. 기록은 기기에만 저장되고 백업할 수 있으며, 요약 복사나 자신의 Gemini API 키로 AI 상담을 받는다. 하단 탭이 있는 깔끔한 모바일 앱 형태.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111214);--card:light-dark(#ffffff,#1b1c20);--ink:light-dark(#17181a,#f1f1f3);--mute:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#ecebe6,#2a2b30);--soft:light-dark(#f3f2ee,#232429);--health:#1fa463;--mind:#7a5cf5;--rel:#f2645a;--work:#2f6bff;--money:#f2a516;--growth:#11a9a0;--shadow:0 1px 2px rgb(0 0 0/.04),0 6px 20px rgb(0 0 0/.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -74,6 +74,57 @@ nav.tab{background:var(--card)!important;backdrop-filter:none!important}
 .result .rsc{font-size:52px!important;font-weight:600!important}
 .tbl .num small{display:inline}
 @media(max-width:420px){.tbl{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,.75fr) auto;gap:8px}.tbl.ck{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.tbl.ck>span:last-child{display:none}.tbl.ts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 5em}.tbl.ts>span:nth-child(3){display:none}.tbl .num small.chip,.tbl small.chip{margin-top:2px}}
+</style>
+<style>
+/* prescription concept v2: square gothic, boxed form rules */
+@font-face{font-family:"RxGothic";src:url("fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"RxGothic";src:url("fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
+:root{--bg:light-dark(#efefec,#0e0f10);--card:light-dark(#ffffff,#161718);--ink:light-dark(#111111,#ededed);--mute:light-dark(#585c61,#9ca0a5);--line:light-dark(#c9c9c4,#34363a);--soft:light-dark(#f0f0ec,#1f2022);--rx:light-dark(#111,#d8d8d8)}
+body{font-family:"RxGothic","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{border-radius:0!important}
+.num,.rsc,.tsc,.overall b,.area b,.rx b,.step output,.rep .sc,.tbl .num b,.kp b{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace!important;letter-spacing:0!important;font-weight:600!important}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.top{border-bottom:3px double var(--rx);padding-bottom:10px!important;margin-bottom:10px}
+.top h1{font-size:21px}
+.card,.tcard,.qi,.hl,.cta,.msg.ai,.seg,.alert{border:1px solid var(--rx)!important;box-shadow:none!important}
+.card{padding:0!important;overflow:hidden}
+.card>*:not(.sec):not(h2):not(h3):not(summary){margin-left:14px;margin-right:14px}
+.card>h2:first-child,.card>h3:first-child,.card .sec,.card>.grp:first-child,details.card summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--soft);border-bottom:1px solid var(--rx);padding:9px 14px!important;margin:0 0 10px!important;font-size:15px!important}
+.card>*:last-child{margin-bottom:14px}
+details.card summary{margin:0!important;border-bottom:0}details[open].card summary{border-bottom:1px solid var(--rx);margin-bottom:10px!important}
+.sec h2{font-size:15px!important}
+.life{padding:0 0 4px!important}
+.life>.small:first-child{background:var(--soft);border-bottom:1px solid var(--rx);padding:9px 14px;margin:0 0 12px!important;color:var(--ink);font-weight:700;font-size:15px}
+.verdict{font-size:19px!important;margin-top:2px}
+.overall b{font-size:38px!important}
+.area{border-bottom:1px dotted var(--line)!important}
+.area i,.dot,.sig i,.legend span::before{border-radius:0!important}
+.area .bar{height:8px;border:1px solid var(--line);background:none}
+.tbl{border-bottom:1px dotted var(--line)}.thead{border-bottom:1px solid var(--rx)!important;color:var(--ink)!important}
+.chip{background:none!important;border:1px solid var(--c)!important;font-weight:600}
+.rx{border:1px solid var(--rx)!important}.rx div{border-right:1px solid var(--rx)!important}
+.rx-head{border-bottom:2px solid var(--rx)}
+.go,.btn2,.save,.ask button,.cta,.shf button{border-radius:0!important}
+.go{background:var(--ink);font-weight:600}
+.btn2{border:1px solid var(--rx)!important;font-weight:600}
+.pills button,.chips button,.opts button,.step button,input,select,textarea{border:1px solid var(--line)!important}
+.pills button[aria-pressed=true],.chips button[aria-pressed=true],.opts button[aria-pressed=true]{border-color:var(--ink)!important}
+.pills button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+.seg{background:var(--card)!important;padding:0!important}.seg button{border-right:1px solid var(--rx)!important;min-height:44px}.seg button:last-child{border-right:0!important}
+.seg button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
+.grp{border-left:0!important;padding-left:0!important}
+.grp h3{color:var(--ink)!important}
+.rep{border-top:1px dotted var(--line)!important}
+.rep .sc{border:1px solid var(--c);background:none!important}
+.helpbtn{border:1px solid var(--rel)!important;background:var(--card)!important}
+.demo{border:1px dashed var(--money);background:var(--card)!important;border-radius:0}
+nav.tab{border-top:2px solid var(--rx)!important}
+nav.tab button[aria-current=page]{background:var(--soft);box-shadow:inset 0 3px 0 var(--ink)}
+.sheet,.help{background:var(--bg)}
+.result .rsc{font-size:48px!important}
+.toast{border-radius:0!important}
+.card>p,.card>.small,.card>.mute{margin-left:14px!important;margin-right:14px!important}
+.rx{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}.rx b{font-size:14px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -491,7 +542,7 @@ function drawRadar(s,p){const svg=$('#radar'),W=svg.clientWidth||320,H=330,cx=W/
   AREAS.forEach((_,i)=>{const [x,y]=pt(i,100);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
   if(AREAS.some(a=>p[a[0]]!=null))g+=`<polygon points="${AREAS.map((a,i)=>pt(i,p[a[0]]??0).join(',')).join(' ')}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1.5" opacity=".6"/>`;
   g+=`<polygon points="${AREAS.map((a,i)=>pt(i,s[a[0]]??0).join(',')).join(' ')}" fill="color-mix(in srgb,var(--ink) 7%,transparent)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
-  AREAS.forEach(([k,n,c],i)=>{const [x,y]=pt(i,s[k]??0);g+=`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2"/>`;
+  AREAS.forEach(([k,n,c],i)=>{const [x,y]=pt(i,s[k]??0);g+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${c}" stroke="var(--card)" stroke-width="1.5"/>`;
     const [lx,ly]=pt(i,128),anc=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';
     g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="13" font-weight="700" fill="${c}">${n}</text><text x="${lx}" y="${ly+16}" text-anchor="${anc}" font-size="13" font-weight="800" fill="var(--ink)">${s[k]==null?'–':s[k]}</text>`});
   svg.innerHTML=g}
