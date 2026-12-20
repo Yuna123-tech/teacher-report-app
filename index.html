@@ -285,8 +285,8 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
         <li>Play 스토어에서 <b>MacroDroid</b>를 설치해요(무료 버전으로 충분해요).</li>
         <li>매크로 추가 → 트리거: <b>SMS 수신</b> → 모든 번호, 내용 '포함': <b>원</b></li>
         <li>액션: <b>파일에 쓰기</b> → 파일 이름 <b>카드문자.txt</b>, '추가(append)' 선택, 내용에 <b>---</b> 한 줄, 그 아래 줄 맨 앞에 내용 칸 옆 <b>…</b> 버튼으로 <b>오늘 날짜</b>를 넣고 이어서 <b>{sms_message}</b></li>
-        <li>카드사 앱 알림으로만 오면 매크로를 하나 더 만들어요. 트리거 <b>알림 → 알림 수신</b> → 카드사 앱 선택, 내용 '포함': <b>원</b>. 액션은 같은 파일에 <b>---</b>, 날짜, <b>{not_title} {not_text}</b>. 처음에 MacroDroid에 알림 접근 권한을 허용해야 해요.</li><li>같은 결제가 문자와 앱 알림으로 둘 다 오는 카드는 한쪽만 켜야 두 번 잡히지 않아요. 카드사 앱 설정에서 알림에 금액이 보이도록 해두세요.</li>
-        <li>월말에 앱에서 '거래내역 파일 넣기' → 카드문자.txt 선택 → 저장. 같은 파일을 다시 넣어도 그달 합계를 다시 계산해서 중복되지 않아요.</li>
+        <li>카드사 앱 알림으로만 오면 매크로를 하나 더 만들어요. 트리거 <b>알림 → 알림 수신</b> → 카드사 앱 선택, 내용 '포함': <b>원</b>. 액션은 같은 파일에 <b>---</b>, 날짜, <b>{not_title} {not_text}</b>. 처음에 MacroDroid에 알림 접근 권한을 허용해야 해요.</li><li>같은 결제가 문자와 앱 알림으로 둘 다 와도 날짜·금액이 같으면 한 번만 잡혀요. 카드사 앱 설정에서 알림에 금액이 보이도록 해두세요.</li>
+        <li>월말에 앱에서 '거래내역 파일 넣기' → 카드문자.txt 선택 → 저장. 같은 파일을 다시 넣어도 이미 반영된 거래는 빼고 새 거래만 더해요.</li>
       </ol>
       <p class="small">더 간단한 방법: 뱅크샐러드 같은 가계부 앱이 이미 모아둔 내역을 한 달에 한 번 '데이터 내보내기'로 받아 넣는 거예요.</p>
     </details>
@@ -678,7 +678,7 @@ $('#cSave').addEventListener('click',()=>{const d=$('#cDate').value||TODAY,touch
 
 /* ---------- storage ---------- */
 const LS='teacherme.v1',KEYLS='teacherme.gemini',MODLS='teacherme.gemmodel';
-function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object')S={checkins:v.checkins||[],money:v.money||[],growth:v.growth||[],tests:v.tests||[],checkups:v.checkups||[]}}catch(e){}}
+function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object')S={checkins:v.checkins||[],money:v.money||[],growth:v.growth||[],tests:v.tests||[],checkups:v.checkups||[],txkeys:v.txkeys||{}}}catch(e){}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch(e){toast('이 브라우저에서는 저장이 막혀 있어요');return false}}
 function refreshDemo(){demo=!(S.checkins.length||S.money.length||S.growth.length||S.tests.length||S.checkups.length)}
 function put(kind,id,obj){const arr=S[kind],i=arr.findIndex(x=>x.id===id);obj={...obj,id};i>=0?arr[i]=obj:arr.push(obj);lsSave();refreshDemo();render()}
@@ -704,7 +704,7 @@ $('#bkDown').addEventListener('click',async()=>{const fn='teacher-report-backup-
 $('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());bk('복사했어요. 메모 앱 등에 붙여넣어 보관하세요.')}catch(e){$('#bkPaste').value=backupText();bk('자동 복사가 막혀서 아래 칸에 넣어뒀어요.')}});
 function importText(txt){try{const v=JSON.parse(txt);if(!v||!Array.isArray(v.checkins))throw 0;
   const merge=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));(b||[]).forEach(x=>x&&x.id&&m.set(String(x.id),x));return [...m.values()]};
-  S={checkins:merge(S.checkins,v.checkins),money:merge(S.money,v.money),growth:merge(S.growth,v.growth),tests:merge(S.tests,v.tests),checkups:merge(S.checkups,v.checkups)};lsSave();refreshDemo();loadDraft($('#cDate').value||TODAY);render();
+  S={checkins:merge(S.checkins,v.checkins),money:merge(S.money,v.money),growth:merge(S.growth,v.growth),tests:merge(S.tests,v.tests),checkups:merge(S.checkups,v.checkups),txkeys:{...(v.txkeys||{}),...(S.txkeys||{})}};lsSave();refreshDemo();loadDraft($('#cDate').value||TODAY);render();
   bk(`불러왔어요: 체크인 ${S.checkins.length}개, 돈 ${S.money.length}개월, 성장 ${S.growth.length}개, 검사 ${S.tests.length}개, 검진 ${S.checkups.length}개`)}catch(e){bk('백업 형식이 아니에요.')}}
 $('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(importText);e.target.value=''});
 $('#bkLoad').addEventListener('click',()=>{const t=$('#bkPaste').value.trim();if(t)importText(t)});
@@ -1118,20 +1118,32 @@ function txFromSms(t){const tx=[],now=new Date(),Y=now.getFullYear();t.replace(/
   const fd=m.match(/(20\d{2})[.\-/년\s]+(\d{1,2})[.\-/월\s]+(\d{1,2})/),d=fd?null:m.match(/(\d{1,2})\/(\d{1,2})/),yy=d&&+d[1]>now.getMonth()+1?Y-1:Y,date=fd?`${fd[1]}-${pad(+fd[2])}-${pad(+fd[3])}`:d?`${yy}-${pad(+d[1])}-${pad(+d[2])}`:TODAY,isIn=/입금/.test(m)&&!/출금|승인/.test(m);
   const desc=m.replace(/\[.*?\]|20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}|[\d,]+\s*원|\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}|승인|일시불|누적[\d,]*원?|잔액[\d,]*원?|\(\d+\)|\*+/g,' ').replace(/\s+/g,' ').trim();
   tx.push({date,desc,amt,isIn,cat:classify(desc,'',isIn)})});return tx}
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+/* same date + same amount + same direction = same transaction, even if two files describe it differently.
+   Only these short fingerprints are kept (not the transactions), counted so two real identical payments on one day still both count. */
+function dedupe(tx){const seen=S.txkeys||{},cnt={},fresh=[];let dup=0;
+  tx.forEach(t=>{if(!bucketOf(t.cat))return;const k=fnv(`${t.date}|${t.amt}|${t.isIn?1:0}`),m=t.date.slice(0,7);cnt[m]=cnt[m]||{};cnt[m][k]=(cnt[m][k]||0)+1;
+    if(cnt[m][k]>((seen[m]||{})[k]||0))fresh.push(t);else dup++});
+  return {fresh,dup,cnt}}
 function summarize(tx){const M={};tx.forEach(t=>{const m=t.date.slice(0,7),b=bucketOf(t.cat);if(!b)return;const o=M[m]=M[m]||{income:0,fixed:0,variable:0,saving:0,cats:{},n:0};o[b]+=t.amt;o.n++;if(b==='fixed'||b==='variable')o.cats[t.cat]=(o.cats[t.cat]||0)+t.amt});
   return Object.entries(M).sort((a,b)=>a[0]<b[0]?-1:1).map(([m,o])=>({month:m,n:o.n,income:Math.round(o.income/1e4),fixed:Math.round(o.fixed/1e4),variable:Math.round(o.variable/1e4),saving:Math.round(o.saving/1e4),cats:Object.fromEntries(Object.entries(o.cats).map(([k,v])=>[k,Math.round(v/1e4)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]))}))}
 let pendingMoney=null;
-function showMoneyPreview(sum,src){pendingMoney=sum;const el=$('#mxPreview');if(!sum.length){el.innerHTML='<p class="small">정리할 거래를 찾지 못했어요.</p>';return}
-  el.innerHTML=`<p class="small">${esc(src)}에서 ${sum.reduce((a,x)=>a+x.n,0)}건을 정리했어요. 거래 내역 자체는 저장하지 않고 월별 합계만 저장해요. 카드대금·내 계좌 이체는 중복이라 뺐어요.</p>
-   <div class="tbl thead mx"><span>월</span><span>수입</span><span>고정</span><span>생활비</span><span>저축</span></div>`+sum.map(x=>`<div class="tbl mx"><span><b>${esc(x.month)}</b><small>${esc(Object.entries(x.cats).filter(c=>!/^고정/.test(c[0])).slice(0,3).map(c=>c[0]+' '+c[1]+'만').join(' · '))}</small></span><span class="num">${x.income}</span><span class="num">${x.fixed}</span><span class="num">${x.variable}</span><span class="num">${x.saving}</span></div>`).join('')+
-   `<p class="small">단위 만원. 목표 금액은 유지해요.</p><label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="mxAdd" style="width:20px;height:20px"> 이미 적어둔 달에 더하기 (은행 파일과 카드 파일을 따로 넣을 때)</label><button class="btn2" type="button" id="mxSave" style="background:var(--ink);color:var(--bg)">이 내용으로 저장</button>`;
-  $('#mxSave').onclick=()=>{const addm=$('#mxAdd').checked;pendingMoney.forEach(x=>{const old=S.money.find(o=>o.month===x.month),A=k=>(addm&&old?(+old[k]||0):0)+x[k],cats={...(addm&&old?.cats||{})};Object.entries(x.cats).forEach(([k,v])=>cats[k]=(cats[k]||0)+v);put('money',x.month,{month:x.month,income:A('income'),fixed:A('fixed'),variable:A('variable'),saving:A('saving'),goal:old?.goal||0,cats,auto:true,ts:Date.now()})});toast(`${pendingMoney.length}개월 저장`);el.innerHTML='';pendingMoney=null}}
+function showMoneyPreview(tx,src){const el=$('#mxPreview'),{fresh,dup,cnt}=dedupe(tx),sum=summarize(fresh);pendingMoney={sum,cnt};
+  if(!sum.length){el.innerHTML=`<p class="small">${dup?`${esc(src)}의 거래 ${dup}건은 이미 반영돼 있어서 더할 게 없어요.`:'정리할 거래를 찾지 못했어요.'}</p>`;return}
+  el.innerHTML=`<p class="small">${esc(src)}: 새 거래 <b>${fresh.length}건</b>을 더해요.${dup?` 이미 반영된 같은 거래 ${dup}건은 뺐어요(날짜·금액·입출금이 같으면 같은 거래로 봐요).`:''} 카드대금·내 계좌 이체도 중복이라 뺐어요. 거래 내역은 저장하지 않고 월별 합계만 저장해요.</p>
+   <div class="tbl thead mx"><span>월 (더할 금액)</span><span>수입</span><span>고정</span><span>생활비</span><span>저축</span></div>`+sum.map(x=>`<div class="tbl mx"><span><b>${esc(x.month)}</b><small>${esc(Object.entries(x.cats).filter(c=>!/^고정/.test(c[0])).slice(0,3).map(c=>c[0]+' '+c[1]+'만').join(' · '))}</small></span><span class="num">${x.income}</span><span class="num">${x.fixed}</span><span class="num">${x.variable}</span><span class="num">${x.saving}</span></div>`).join('')+
+   `<p class="small">단위 만원. 직접 입력만 했던 달은 실제 거래로 바꾸고, 자동 정리한 달에는 더해요.</p><button class="btn2" type="button" id="mxSave" style="background:var(--ink);color:var(--bg)">저장</button>`;
+  $('#mxSave').onclick=()=>{const {sum,cnt}=pendingMoney;S.txkeys=S.txkeys||{};
+    Object.entries(cnt).forEach(([m,ks])=>{const cur=S.txkeys[m]=S.txkeys[m]||{};Object.entries(ks).forEach(([k,n])=>cur[k]=Math.max(cur[k]||0,n))});
+    sum.forEach(x=>{const old=S.money.find(o=>o.month===x.month),base=old&&old.auto?old:null,A=k=>(base?(+base[k]||0):0)+x[k],cats={...(base?.cats||{})};Object.entries(x.cats).forEach(([k,v])=>cats[k]=(cats[k]||0)+v);
+      put('money',x.month,{month:x.month,income:A('income'),fixed:A('fixed'),variable:A('variable'),saving:A('saving'),goal:old?.goal||0,cats,auto:true,ts:Date.now()})});
+    lsSave();toast(`${sum.length}개월 반영`);el.innerHTML='';pendingMoney=null}}
 $('#mxFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const el=$('#mxPreview');el.innerHTML='<p class="small">이 기기 안에서 정리하는 중…</p>';
   try{const buf=await f.arrayBuffer(),u8=new Uint8Array(buf.slice(0,8));let rows;
     if(u8[0]===0xD0&&u8[1]===0xCF)throw new Error('암호가 걸린 엑셀이거나 옛날 .xls 형식이에요. 엑셀·구글 시트에서 열어 CSV나 암호 없는 .xlsx로 저장한 뒤 넣어주세요');
-    if(u8[0]===0x50&&u8[1]===0x4B)rows=await xlsxRows(buf);else{const t=decodeText(buf);if(!/<table/i.test(t)&&/원/.test(t)&&!/날짜|일자|거래일|이용일/.test(t.slice(0,400))){showMoneyPreview(summarize(txFromSms(t)),f.name+' (문자 모음)');return}rows=/<table/i.test(t)?htmlRows(t):csvRows(t)}
-    showMoneyPreview(summarize(txFromRows(rows)),f.name)}catch(err){el.innerHTML=`<p class="small" style="color:var(--rel)">${esc(err.message)}</p>`}});
-$('#mxSmsGo').addEventListener('click',()=>{const t=$('#mxSms').value.trim();if(!t)return;showMoneyPreview(summarize(txFromSms(t)),'붙여넣은 문자');$('#mxSms').value=''});
+    if(u8[0]===0x50&&u8[1]===0x4B)rows=await xlsxRows(buf);else{const t=decodeText(buf);if(!/<table/i.test(t)&&/원/.test(t)&&!/날짜|일자|거래일|이용일/.test(t.slice(0,400))){showMoneyPreview(txFromSms(t),f.name+' (문자 모음)');return}rows=/<table/i.test(t)?htmlRows(t):csvRows(t)}
+    showMoneyPreview(txFromRows(rows),f.name)}catch(err){el.innerHTML=`<p class="small" style="color:var(--rel)">${esc(err.message)}</p>`}});
+$('#mxSmsGo').addEventListener('click',()=>{const t=$('#mxSms').value.trim();if(!t)return;showMoneyPreview(txFromSms(t),'붙여넣은 문자');$('#mxSms').value=''});
 
 /* ---------- help / crisis ---------- */
 function trusted(){return {name:setting('tName')||'',phone:setting('tPhone')||''}}
