@@ -172,6 +172,20 @@ html,body{background:var(--bg)}
  #radar{max-width:380px;height:340px}
 }
 </style>
+<style>
+.subnav{position:sticky;top:0;z-index:4;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:2px solid var(--rx);margin:0 -2px 12px;padding-top:4px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;border:0;background:none;min-height:44px;padding:0 11px;font-size:14.5px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.subnav button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--c)}
+.ipane{display:none}.ipane.on{display:block}
+.tbl.ov{grid-template-columns:5.6em 3em 5.2em minmax(0,1fr);cursor:pointer}.tbl.ov.trow:hover{background:var(--soft)}
+.tbl.cr{grid-template-columns:minmax(0,1.4fr) 5.6em minmax(0,1fr)}.tbl.cr .num b{white-space:nowrap}
+svg.spk{width:100%;height:70px;display:block;margin:4px 0}
+.up{color:var(--health)}.down{color:var(--rel)}
+@media(max-width:420px){.tbl.ov{grid-template-columns:4.4em 2.6em 4.6em minmax(0,1fr);gap:6px}.tbl.ov>span:nth-child(3){display:block!important}.tbl.cr>span:nth-child(3){display:block!important}.tbl.cr{grid-template-columns:minmax(0,1fr) 5.4em}.tbl.cr>span:last-child{grid-column:1/-1}}
+@media(min-width:1000px){#v-insight.on{display:block!important}.ipane.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}#ip-sum.on{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ #ip-health.on>div:first-child,#ip-mind.on>div:first-child,#ip-rel.on>div:first-child,#ip-work.on>div:first-child,#ip-money.on>div:first-child,#ip-growth.on>div:first-child{display:contents}.subnav{top:0}}
+</style>
 </head>
 <body>
 
@@ -393,16 +407,26 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 .kp div{background:var(--soft);border-radius:6px;padding:10px 12px}.kp b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}.kp span{font-size:12px;color:var(--mute)}
 </style>
 <section class="view" id="v-insight">
-  <div class="card span2"><div class="sec"><h2>전문가 소견서</h2><span class="small">무료 · 기기 안에서 작성</span></div><div id="expert"></div></div>
-  <div class="card"><h2>인생 리포트</h2><div class="small" style="margin:2px 0 8px">최근 2주 기록 기준, 영역마다 근거 숫자와 함께</div><div id="report"></div></div>
-  <div class="card"><h2>공인 검사 결과</h2><div class="small" style="margin:2px 0 6px">가장 최근 결과 · 영역 점수에 절반 비중으로 반영돼요</div><div id="testSummary"></div></div>
-  <div class="card"><h2>영역별 흐름</h2><div class="small" style="margin:2px 0 6px">최근 30일, 하루 점수</div><div id="sparks"></div></div>
-  <div class="card"><h2>나만의 패턴</h2><div class="small" style="margin:2px 0 4px">내 기록에서 찾은 연결고리</div><div id="patterns"></div></div>
-  <div class="card"><h2>요일별 마음 점수</h2><div class="bars" id="dow"></div></div>
-  <div class="card" style="--c:var(--money)"><h2>돈</h2><div class="kp" id="moneyKpi"></div>
+  <div class="subnav" id="insNav" role="tablist" aria-label="분석 항목"></div>
+  <div class="ipane" id="ip-sum">
+    <div class="card"><div class="sec"><h2>영역 한눈에</h2><span class="small">줄을 누르면 영역별 분석</span></div><div id="overview"></div></div>
+    <div class="card"><div class="sec"><h2>전문가 소견서</h2><span class="small">무료 · 기기 안에서 작성</span></div><div id="expert"></div></div>
+  </div>
+  <div class="ipane" id="ip-health"><div id="ar-health"></div></div>
+  <div class="ipane" id="ip-mind"><div id="ar-mind"></div></div>
+  <div class="ipane" id="ip-rel"><div id="ar-rel"></div></div>
+  <div class="ipane" id="ip-work"><div id="ar-work"></div></div>
+  <div class="ipane" id="ip-money"><div id="ar-money"></div>
+    <div class="card" style="--c:var(--money)"><div class="sec"><h2>월별 흐름</h2><span class="small">자동 정리·직접 입력</span></div><div class="kp" id="moneyKpi"></div>
     <div class="legend"><span style="--c:var(--work)">고정지출</span><span style="--c:var(--rel)">생활비</span><span style="--c:var(--health)">저축·투자</span><span style="--c:var(--money)">남은 돈</span></div>
-    <div class="bars" id="moneyBars"></div><div id="moneyCats"></div><div id="moneySignals"></div></div>
-  <div class="card"><h2>성장</h2><div class="small" style="margin-top:2px">월별 시간</div><div class="bars" id="growthBars"></div><div class="small" style="margin-top:12px">분야 균형</div><div class="bars wide" id="catBars"></div></div>
+    <div class="bars" id="moneyBars"></div><div id="moneyCats"></div><div id="moneySignals"></div></div></div>
+  <div class="ipane" id="ip-growth"><div id="ar-growth"></div>
+    <div class="card"><div class="sec"><h2>월별 성장 시간</h2></div><div class="bars" id="growthBars"></div></div>
+    <div class="card"><div class="sec"><h2>분야 균형</h2></div><div class="bars wide" id="catBars"></div></div></div>
+  <div class="ipane" id="ip-pat">
+    <div class="card"><div class="sec"><h2>연관 분석</h2><span class="small">통계로 확인한 연결</span></div><div id="corrBox"></div></div>
+    <div class="card"><div class="sec"><h2>나만의 패턴</h2><span class="small">조건별 평균 비교</span></div><div id="patterns"></div></div>
+  </div>
 </section>
 
 <!-- ===== COACH ===== -->
@@ -591,12 +615,8 @@ function render(){
   $('#ctaToday').innerHTML=t?`<div><b>오늘 기록 완료</b><span>마음 ${rd(DAY.mind(t))} · 건강 ${rd(DAY.health(t))} · 관계 ${rd(DAY.rel(t))} · 일 ${rd(DAY.work(t))}</span></div><span class="arr">›</span>`:`<div><b>오늘 체크인하기</b><span>탭 몇 번, 30초면 끝나요</span></div><span class="arr">›</span>`;
   $('#homeSignals').innerHTML=sigHTML(signals(s,p));
   // insight
-  $('#report').innerHTML=AREAS.map(([k,n,c])=>{const [a,b]=areaText(k,s._w);const tl=TESTS.filter(T=>T.area===k||(k==='health'&&T.id==='cbi')).map(T=>{const x=latestT(T.id);return x?`${T.title} ${scoreTxt(x)}(${x.band.l})`:null}).filter(Boolean);if(k==='health'){const ck=latestCk();if(ck){const jj=judge(ck),bad=CHK.filter(f=>jj[f.k]>=1).map(f=>f.n+(jj[f.k]===2?' 질환의심':' 경계'));tl.push(`검진(${ck.date}) ${bad.length?bad.join(', '):'모두 정상A'}`)}}return `<div class="rep" style="--c:${c}"><div class="sc">${s[k]==null?'–':s[k]}</div><div><b>${n}</b><p>${esc(a)}</p>${tl.length?`<p>검사: ${esc(tl.join(' · '))}</p>`:''}<p style="color:var(--ink)">${esc(b)}</p></div></div>`}).join('');
-  $('#testSummary').innerHTML=TESTS.map(T=>{const x=latestT(T.id),tr=trendOf(T.id);return x?`<div class="tbl ts" data-detail2="${T.id}"><span><b>${esc(T.title)}</b><small>${esc(T.name)} · ${esc(x.date.slice(5).replace('-','/'))}</small></span><span class="num"><b>${esc(x.max==null?Number(x.score).toLocaleString():x.score)}</b> <small class="chip" style="--c:${x.band.c}">${esc(x.band.l)}</small></span><span>${tr?`<svg data-mini="${T.id}" height="26"></svg>`:''}</span><span><small style="color:${tr?tr.color:'var(--mute)'}">${tr?tr.label:'1회'}</small></span></div>`:''}).join('')||'<div class="mute">검사 탭에서 첫 검사를 해보세요.</div>';
-  renderTests();renderExpert();showEngine();
+  renderTests();renderInsight();showEngine();
   const rs=riskState();$('#homeAlert').innerHTML=rs.crisis?`<button class="alert crit" type="button" data-help="crisis"><b>최근 검사에서 위기 신호가 있었어요</b><span>지금 바로 이야기할 수 있는 곳 보기 ›</span></button>`:rs.high.length?`<button class="alert" type="button" data-help="care"><b>${esc(rs.high.map(t=>t.title).join(', '))} 점수가 높아요</b><span>전문가와 이야기해보길 권해요 ›</span></button>`:rs.ckBad&&rs.ckBad.length?`<button class="alert" type="button" data-go="tests"><b>건강검진 질환의심: ${esc(rs.ckBad.join(', '))}</b><span>병원에서 확인 검사를 받아보세요. 고혈압·당뇨 질환의심은 확진검사 본인부담이 없어요 ›</span></button>`:rs.suggestPHQ?`<button class="alert soft" type="button" data-go="tests"><b>최근 기분이 낮은 날이 많았어요</b><span>PHQ-9 우울 검사로 확인해보세요 ›</span></button>`:(()=>{const due=TESTS.filter(T=>{const x=lastEver(T.id);return !x||shift(x.date,T.every)<=TODAY}).slice(0,2);return due.length?`<button class="alert soft" type="button" data-go="tests"><b>할 때가 된 검사: ${esc(due.map(t=>t.title).join(', '))}</b><span>검사 탭에서 몇 분이면 끝나요 ›</span></button>`:''})();
-  $('#sparks').innerHTML=AREAS.slice(0,4).map(([k,n,c])=>`<div class="spark" style="--c:${c}"><span>${n}</span><svg data-k="${k}"></svg><b style="color:${c}">${s[k]==null?'–':s[k]}</b></div>`).join('');
-  drawSparks();
   const pt=patterns();$('#patterns').innerHTML=pt.length?pt.map(x=>`<div class="pat"><b>${esc(x[1])}</b><div>${esc(x[2])}</div></div>`).join(''):'<div class="mute" style="margin-top:8px">기록이 2주 정도 쌓이면 나만의 패턴을 찾아드려요.</div>';
   const names=['일','월','화','수','목','금','토'],by=names.map(()=>[]);checks().slice(-60).forEach(c=>{const v=DAY.mind(c);if(v!=null)by[parseD(c.date).getDay()].push(v)});
   const order=[1,2,3,4,5,6,0];$('#dow').innerHTML=order.map(i=>by[i].length?bar(names[i],mean(by[i]),rd(mean(by[i])),'var(--mind)'):'').join('')||'<div class="mute">기록이 쌓이면 보여요</div>';
@@ -615,7 +635,7 @@ function drawRadar(s,p){const svg=$('#radar'),W=svg.clientWidth||320,H=330,cx=W/
     g+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="13" font-weight="700" fill="${c}">${n}</text><text x="${lx}" y="${ly+16}" text-anchor="${anc}" font-size="13" font-weight="800" fill="var(--ink)">${s[k]==null?'–':s[k]}</text>`});
   svg.innerHTML=g}
 function drawSparks(){const from=shift(TODAY,-29),c=checks().filter(x=>x.date>=from);
-  document.querySelectorAll('#sparks svg').forEach(svg=>{const k=svg.dataset.k,W=svg.clientWidth||240,H=44,pts=c.map(x=>[x.date,DAY[k](x)]).filter(x=>x[1]!=null);
+  document.querySelectorAll('svg[data-k]').forEach(svg=>{const k=svg.dataset.k,W=svg.clientWidth||240,H=+svg.getAttribute('height')||(svg.classList.contains('spk')?70:44),pts=c.map(x=>[x.date,DAY[k](x)]).filter(x=>x[1]!=null);
     if(pts.length<2){svg.innerHTML=`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--line)" stroke-dasharray="3 4"/>`;return}
     const t0=parseD(from).getTime(),t1=parseD(TODAY).getTime(),X=d=>4+(parseD(d).getTime()-t0)/(t1-t0||1)*(W-8),Y=v=>4+(1-v/100)*(H-8);
     const sm=pts.map((x,i)=>[x[0],mean(pts.slice(Math.max(0,i-3),i+1).map(y=>y[1]))]);
@@ -1224,7 +1244,7 @@ function renderExpert(){const R=expertReport();
    <h4>2. 주요 소견</h4>${R.F.length?`<div class="tbl thead fx"><span>소견</span><span>근거</span><span>등급</span></div>`+R.F.slice(0,8).map(f=>`<div class="tbl fx"><span><b>${esc(f.title)}</b><small>${esc(AC[f.area]?.[1]||'')}</small></span><span><small>${esc(f.ev)}</small></span><span><small class="chip" style="--c:${LVC[f.lv]}">${LV[f.lv]}</small></span></div>`).join(''):'<p class="small">특별한 주의 소견이 없어요.</p>'}
    <h4>3. 강점</h4>${R.strengths.length?'<ul class="ul">'+R.strengths.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="small">기록이 더 쌓이면 보여요.</p>'}
    <h4>4. 권고 (처방)</h4>${R.recs.length?'<ol class="ol">'+R.recs.map(r=>`<li><b>[${esc(AC[r.area]?.[1]||'')}]</b> ${esc(r.rec)}${r.ref&&r.ref[0]?`<small>근거: ${r.ref[1]?`<a href="${esc(r.ref[1])}" target="_blank" rel="noopener">${esc(r.ref[0])}</a>`:esc(r.ref[0])}</small>`:''}</li>`).join('')+'</ol>':'<p class="small">지금 리듬을 유지하세요.</p>'}
-   <h4>5. 연관 분석</h4>${R.C.length?R.C.map(c=>`<p class="small"><b>${esc(c.a)}</b> ↔ <b>${esc(c.b)}</b>: r = ${c.r.toFixed(2)} (n=${c.n}, p&lt;.05) · ${c.r>0?'함께 오르내려요':'반대로 움직여요'}</p>`).join('')+'<p class="small">상관관계는 함께 변한다는 뜻이지, 하나가 다른 하나의 원인이라는 뜻은 아니에요.</p>':'<p class="small">통계적으로 의미 있는 연관은 아직 없어요(최소 8일 이상 기록 필요).</p>'}
+   <h4>5. 연관 분석</h4><p class="small">${R.C.length?`통계로 확인한 연결 ${R.C.length}개가 있어요.`:'아직 의미 있는 연결이 없어요.'} <button class="linkbtn" type="button" data-ip="pat">패턴 보기 ›</button></p>
    <h4>6. 추적 관찰</h4><p class="small">${R.due.length?'다시 할 때가 된 검사: '+esc(R.due.join(', ')):'예정된 검사가 없어요.'}${R.ck?'':' 건강검진 결과가 없어요. 검사 탭에서 결과지를 넣어주세요.'}</p>
    <p class="small fine">이 소견서는 기기 안에서 규칙과 공개된 연구 기준으로 자동 작성돼요. 무료이고 기록이 밖으로 나가지 않아요. 의학적 진단을 대신하지 않아요.</p></div>`;
   return R}
@@ -1240,6 +1260,40 @@ function localAnswer(q){const R=expertReport(),pick=k=>R.F.filter(f=>f.area===k)
   else body=`${R.summary}\n\n가장 먼저 챙길 것:\n${fmt(R.F)}`+(R.strengths.length?`\n\n잘하고 있는 것:\n${R.strengths.slice(0,3).map(x=>'- '+x).join('\n')}`:'');
   return body+'\n\n이 답은 기기 안에서 무료로 만든 소견이에요. 대화하듯 깊게 이야기하려면 Claude 앱 안에서 열거나, Gemini 키를 연결하거나, "상담용 요약 복사"를 AI 채팅에 붙여넣으세요.'}
 
+/* ---------- analysis tab: one section per area ---------- */
+const IPANES=[['sum','요약'],['health','건강'],['mind','마음'],['rel','관계'],['work','일'],['money','돈'],['growth','성장'],['pat','패턴']];
+let ipane='sum';
+$('#insNav').innerHTML=IPANES.map(([k,n])=>`<button type="button" data-ip="${k}" style="--c:${AC[k]?.[2]||'var(--ink)'}">${n}</button>`).join('');
+function setIpane(k){ipane=k;document.querySelectorAll('#insNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ip===k)));document.querySelectorAll('#v-insight .ipane').forEach(p=>p.classList.toggle('on',p.id==='ip-'+k));
+  const b=$(`#insNav [data-ip="${k}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});requestAnimationFrame(()=>{drawSparks();drawMini()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ip]');if(b){if(location.hash!=='#insight')location.hash='insight';setIpane(b.dataset.ip);scrollTo(0,0)}});
+const deltaHTML=(a,b)=>a==null||b==null?'<b>–</b>':a===b?'<b>변화 없음</b>':`<b class="${a>b?'up':'down'}">${a>b?'▲':'▼'} ${Math.abs(a-b)}</b>`;
+const findRows=F=>F.length?`<div class="tbl thead fx"><span>소견</span><span>근거</span><span>등급</span></div>`+F.map(f=>`<div class="tbl fx"><span><b>${esc(f.title)}</b>${f.rec?`<small>→ ${esc(f.rec)}</small>`:''}</span><span><small>${esc(f.ev)}</small></span><span><small class="chip" style="--c:${LVC[f.lv]}">${LV[f.lv]}</small></span></div>`).join(''):'<p class="small">주의할 소견이 없어요.</p>';
+function testRows(k){const L=TESTS.filter(T=>T.area===k||(k==='health'&&T.id==='cbi'));
+  return L.map(T=>{const x=latestT(T.id)||lastEver(T.id),tr=trendOf(T.id);return `<div class="tbl ts" data-detail2="${T.id}"><span><b>${esc(T.title)}</b><small>${esc(T.name)}${x?' · '+esc(x.date.slice(5).replace('-','/')):''}</small></span><span class="num">${x?`<b>${esc(x.max==null?Number(x.score).toLocaleString():x.score)}</b> <small class="chip" style="--c:${x.band.c}">${esc(x.band.l)}</small>`:'<small>미검사</small>'}</span><span>${tr?`<svg data-mini="${T.id}" height="26"></svg>`:''}</span><span><small style="color:${tr?tr.color:'var(--mute)'}">${tr?tr.label:x?'1회':'<button class="go" type="button" data-test="'+T.id+'">검사</button>'}</small></span></div>`}).join('')}
+function areaPane(k,R,s,p){const [n]=[AC[k][1]],daily=['health','mind','rel','work'].includes(k),[a,b]=areaText(k,s._w),F=R.F.filter(f=>f.area===k||(k==='health'&&/검진|수면|신체활동|음주/.test(f.title)));
+  let extra='';
+  if(k==='health'){const ck=latestCk();extra=`<div class="card"><div class="sec"><h2>건강검진</h2><button class="linkbtn" type="button" data-go="tests">자세히 ›</button></div>${ck?(()=>{const j=judge(ck),bad=CHK.filter(f=>j[f.k]>=1);return `<div class="rx"><div><span>검진일</span><b>${esc(ck.date)}</b></div><div><span>검진 점수</span><b>${ckScore(ck)??'–'}</b></div><div><span>경계·의심</span><b>${bad.length}개</b></div></div>`+(bad.length?bad.map(f=>`<div class="tbl ck"><span>${esc(f.n)}</span><span class="num"><b>${esc(ck.v[f.k])}</b> <small>${esc(f.u)}</small></span><span><small class="chip" style="--c:${JL[j[f.k]][1]}">${JL[j[f.k]][0]}</small></span><span></span></div>`).join(''):'<p class="small">모든 항목이 정상A예요.</p>')})():'<p class="small">검진 결과가 없어요. 검사 탭에서 결과지를 넣어주세요.</p>'}</div>`}
+  if(k==='mind')extra=`<div class="card"><div class="sec"><h2>요일별 마음 점수</h2><span class="small">최근 60일</span></div><div class="bars" id="dow"></div></div>`;
+  if(k==='rel'){const cnt={},w=checks().filter(c=>c.date>=shift(TODAY,-29)&&Array.isArray(c.people));w.forEach(c=>c.people.forEach(x=>cnt[x]=(cnt[x]||0)+1));const alone=w.filter(c=>!c.people.length).length;
+    extra=`<div class="card"><div class="sec"><h2>함께한 사람</h2><span class="small">최근 30일 · 날 수</span></div><div class="bars wide">${w.length?[...PEOPLE.map(x=>[x,cnt[x]||0]),['혼자 보냄',alone]].map(([x,v])=>bar(x,v/Math.max(1,w.length)*100,v+'일',x==='혼자 보냄'?'var(--mute)':'var(--rel)')).join(''):'<p class="small">관계 기록이 아직 없어요.</p>'}</div></div>`}
+  if(k==='work'){const wk=[3,2,1,0].map(i=>{const to=shift(TODAY,-i*7),from=shift(to,-6),h=checks().filter(c=>c.date>=from&&c.date<=to).reduce((a,c)=>a+(+c.hours||0),0);return [from.slice(5).replace('-','/')+'~',h]});
+    extra=`<div class="card"><div class="sec"><h2>주간 근무시간</h2><span class="small">55시간 이상은 위험 구간</span></div><div class="bars wide">${wk.map(([l,h])=>bar(l,h/70*100,Math.round(h)+'h',h>=55?'var(--rel)':h>=48?'var(--money)':'var(--work)')).join('')}</div></div>`}
+  return `<div class="card"><div class="sec"><h2>${n}</h2><span class="small">최근 2주</span></div>
+    <div class="rx"><div><span>지금 점수</span><b>${s[k]??'–'}</b></div><div><span>2주 전</span><b>${p[k]??'–'}</b></div><div><span>변화</span>${deltaHTML(s[k],p[k])}</div></div>
+    ${daily?`<div class="small">최근 30일 하루 점수 (굵은 선: 4일 평균)</div><svg data-k="${k}" class="spk" style="--c:${AC[k][2]}"></svg>`:''}
+    <p style="margin:10px 0 2px">${esc(a)}</p><p style="margin:0"><b>${esc(b)}</b></p></div>
+   <div class="card"><div class="sec"><h2>소견과 권고</h2><span class="small">${F.length}건</span></div>${findRows(F)}</div>
+   ${TESTS.some(T=>T.area===k||(k==='health'&&T.id==='cbi'))?`<div class="card"><div class="sec"><h2>관련 검사</h2><span class="small">줄을 누르면 추세</span></div>${testRows(k)}</div>`:''}
+   ${extra}`}
+function renderInsight(){const R=renderExpert(),s=R.s,p=R.p;
+  $('#overview').innerHTML=`<div class="tbl thead ov"><span>영역</span><span>점수</span><span>2주 변화</span><span>가장 큰 소견</span></div>`+AREAS.map(([k,n,c])=>{const f=R.F.find(x=>x.area===k);
+    return `<div class="tbl ov trow" data-ip="${k}" role="button" tabindex="0"><span><i class="dot" style="--c:${c}"></i><b>${n}</b></span><span class="num"><b>${s[k]??'–'}</b></span><span>${deltaHTML(s[k],p[k])}</span><span>${f?`<small class="chip" style="--c:${LVC[f.lv]}">${LV[f.lv]}</small> <small style="display:inline">${esc(f.title)}</small>`:'<small>양호</small>'}</span></div>`}).join('')+
+    `<div class="tbl ov"><span><i class="dot" style="--c:var(--ink)"></i><b>삶의 만족</b></span><span class="num"><b>${latestT('swls')?.score??'–'}</b></span><span><small>/35</small></span><span><small>${latestT('swls')?esc(latestT('swls').band.l):'검사 전'}</small></span></div>`;
+  ['health','mind','rel','work','money','growth'].forEach(k=>{const el=$('#ar-'+k);if(el)el.innerHTML=areaPane(k,R,s,p)});
+  $('#corrBox').innerHTML=R.C.length?R.C.map(c=>`<div class="tbl cr"><span><b>${esc(c.a)}</b> ↔ <b>${esc(c.b)}</b></span><span class="num"><b>r ${c.r.toFixed(2)}</b></span><span><small>n=${c.n} · ${c.r>0?'함께 오르내림':'반대로 움직임'}</small></span></div>`).join('')+'<p class="small">상관관계는 함께 변한다는 뜻이지 원인이라는 뜻은 아니에요. p&lt;.05인 것만 보여줘요.</p>':'<p class="small">통계적으로 의미 있는 연관은 아직 없어요. 8일 이상 기록하면 계산해요.</p>';
+  setIpane(ipane)}
+
 /* ---------- nav ---------- */
 const ICON={tests:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',log:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',insight:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',coach:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'};
 const TABS=[['home','홈'],['log','기록'],['tests','검사'],['insight','분석'],['coach','상담']];
@@ -1253,7 +1307,7 @@ function setPane(p){document.querySelectorAll('#logSeg button').forEach(b=>b.set
 $('#logSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPane(b.dataset.p)});
 addEventListener('hashchange',show);
 new ResizeObserver(()=>{const s=scores(0),p=scores(14);drawRadar(s,p)}).observe($('#radar'));
-const spRO=new ResizeObserver(()=>drawSparks());spRO.observe($('#sparks'));
+const spRO=new ResizeObserver(()=>drawSparks());spRO.observe($('#v-insight'));
 
 /* ---------- reload safety (Claude preview) ---------- */
 const H=window.claude?.hot;
