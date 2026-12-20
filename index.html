@@ -1035,7 +1035,7 @@ const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('sc
 let pdfjsP=null,tessP=null;
 function loadPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return pdfjsP||(pdfjsP=loadScript(VEND('pdfjs/pdf.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=VEND('pdfjs/pdf.worker.min.js');return window.pdfjsLib}).catch(e=>{pdfjsP=null;throw e}))}
 function loadTess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return tessP||(tessP=loadScript(VEND('tesseract/tesseract.min.js')).then(()=>window.Tesseract).catch(e=>{tessP=null;throw e}))}
-async function ocrCanvases(canvases,st){const T=await loadTess();
+async function ocrCanvases(canvases,st){if(/claude|claudeusercontent/.test(location.hostname))throw new Error('사진·스캔본 글자 인식은 GitHub 주소(yuna123-tech.github.io/teacher-report-app)에서 열어야 돼요. 글자가 들어 있는 PDF는 여기서도 읽혀요');const T=await loadTess();
   const w=await T.createWorker('kor',1,{workerPath:VEND('tesseract/worker.min.js'),corePath:VEND('tesseract/core/'),langPath:VEND('tesseract/lang/'),workerBlobURL:false,gzip:true,cacheMethod:'none',
     logger:m=>{if(m.status==='recognizing text')st(`글자 인식 중… ${Math.round(m.progress*100)}%`);else if(/loading|initializ/.test(m.status))st('글자 인식 도구 준비 중… (처음 한 번은 조금 걸려요)')}});
   let out='';try{for(const c of canvases){const r=await w.recognize(c);out+=r.data.text+'\n'}}finally{await w.terminate()}return out}
