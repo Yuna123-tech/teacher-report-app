@@ -22,9 +22,24 @@
 | 마음 | PSS-10 스트레스 | 1달 | Cohen, Kamarck, Mermelstein (1983) J Health Soc Behav 24:385-396 |
 | 일·건강 | 코펜하겐 번아웃 척도(CBI) | 1달 | Kristensen et al. (2005) Work & Stress 19:192-207 (고객 문항을 학생·학부모로 적용) |
 | 관계 | 3문항 외로움 척도 | 1달 | Hughes et al. (2004) Res Aging 26:655-672 |
+| 종합 | SWLS 삶의 만족도 | 1달 | Diener, Emmons, Larsen, Griffin (1985) J Pers Assess 49:71-75 |
+| 마음 | BRS 회복탄력성 | 2달 | Smith et al. (2008) Int J Behav Med 15:194-200 |
+| 관계 | MSPSS 사회적 지지 | 2달 | Zimet et al. (1988) J Pers Assess 52:30-41 |
+| 건강 | AUDIT-C 음주 | 3달 | Bush et al. (1998); 한국 성인 기준점 5점(국민건강영양조사 분석) |
+| 건강 | IPAQ 단축형 신체활동 | 1달 | IPAQ Research Committee (2005) 채점 지침 |
 | 돈 | CFPB 재정 웰빙 척도(10문항) | 3달 | Consumer Financial Protection Bureau (2015) 사용 안내서와 점수 환산표 |
 
 검사 결과는 각 영역 점수에 절반 비중으로 반영됩니다.
+
+### 추세 판단
+점수는 날마다 오르내리므로 최근 3회 평균과 그 이전 평균을 비교합니다. 변화가 기준 이상일 때만 좋아지거나 나빠졌다고 표시합니다.
+- PHQ-9 5점 (Löwe et al. 2004, Med Care), GAD-7 4점 (Toussaint et al. 2020, J Affect Disord), WHO-5 10점
+- 기준이 정립되지 않은 검사는 점수 범위의 10%를 참고치로 씁니다.
+
+## 건강검진 결과지
+- PDF를 넣으면 기기 안에서 글자를 읽어(pdf.js) 신장, 체중, BMI, 허리둘레, 혈압, 공복혈당, 콜레스테롤, 중성지방, 혈색소, 간·신장 수치, 요단백을 찾습니다. 저장 전에 숫자를 확인·수정하는 화면이 나옵니다.
+- 스캔본·사진은 Gemini 키가 있으면 Gemini로 읽고(파일이 Google로 전송됨), 없으면 직접 입력합니다.
+- 판정: 보건복지부 고시 「건강검진 실시기준」 [별표 4] 검사항목별 판정기준(정상A / 정상B(경계) / 질환의심).
 
 ## 위기 감지
 
