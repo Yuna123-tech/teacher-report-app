@@ -4,3 +4,5 @@ Bundled third-party libraries (unmodified):
 - pdf.js 3.11.174 (Apache-2.0) https://github.com/mozilla/pdf.js
 - JSZip 3.10.1 (MIT or GPLv3) https://github.com/Stuk/jszip
 - Noto Sans KR subset (SIL Open Font License 1.1) https://github.com/notofonts/noto-cjk
+- Poor Story font subset (SIL Open Font License 1.1) https://github.com/google/fonts/tree/main/ofl/poorstory
+- 개굴쌤 character images (c) the app author

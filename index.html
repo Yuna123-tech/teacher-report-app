@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f3f1">
 <title>나의 교사 리포트</title>
-<meta name="claude:search" content="교사가 자기 삶을 기록하고 분석하는 개인 앱. 건강검진 결과지 PDF를 읽어 판정기준으로 반영하고, 검사 점수의 추세와 의미 있는 변화를 보여준다. PHQ-9, GAD-7, WHO-5, PSS-10, 코펜하겐 번아웃, 외로움, 재정 웰빙 같은 공인 검사를 출처와 함께 제공하고, 위기 신호가 보이면 109 등 도움받을 곳을 보여준다. 매일 마음·건강·관계·일을 탭 몇 번으로 체크인하고, 월별 돈과 성장 활동을 기록하면 여섯 영역의 인생 균형 휠, 영역별 추세, 나만의 패턴을 보여준다. 기록은 기기에만 저장되고 백업할 수 있으며, 요약 복사나 자신의 Gemini API 키로 AI 상담을 받는다. 하단 탭이 있는 깔끔한 모바일 앱 형태.">
+<meta name="claude:search" content="다이어리처럼 손글씨와 마스킹테이프, 개구리 캐릭터가 있는 친근한 화면. 교사가 자기 삶을 기록하고 분석하는 개인 앱. 건강검진 결과지 PDF를 읽어 판정기준으로 반영하고, 검사 점수의 추세와 의미 있는 변화를 보여준다. PHQ-9, GAD-7, WHO-5, PSS-10, 코펜하겐 번아웃, 외로움, 재정 웰빙 같은 공인 검사를 출처와 함께 제공하고, 위기 신호가 보이면 109 등 도움받을 곳을 보여준다. 매일 마음·건강·관계·일을 탭 몇 번으로 체크인하고, 월별 돈과 성장 활동을 기록하면 여섯 영역의 인생 균형 휠, 영역별 추세, 나만의 패턴을 보여준다. 기록은 기기에만 저장되고 백업할 수 있으며, 요약 복사나 자신의 Gemini API 키로 AI 상담을 받는다. 하단 탭이 있는 깔끔한 모바일 앱 형태.">
 
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111214);--card:light-dark(#ffffff,#1b1c20);--ink:light-dark(#17181a,#f1f1f3);--mute:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#ecebe6,#2a2b30);--soft:light-dark(#f3f2ee,#232429);--health:#1fa463;--mind:#7a5cf5;--rel:#f2645a;--work:#2f6bff;--money:#f2a516;--growth:#11a9a0;--shadow:0 1px 2px rgb(0 0 0/.04),0 6px 20px rgb(0 0 0/.05)}
@@ -186,6 +186,37 @@ svg.spk{width:100%;height:70px;display:block;margin:4px 0}
 @media(min-width:1000px){#v-insight.on{display:block!important}.ipane.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}#ip-sum.on{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
  #ip-health.on>div:first-child,#ip-mind.on>div:first-child,#ip-rel.on>div:first-child,#ip-work.on>div:first-child,#ip-money.on>div:first-child,#ip-growth.on>div:first-child{display:contents}.subnav{top:0}}
 </style>
+<style>
+/* diary touch: paper dots, handwriting accents, washi tape, stamp, mascot — on top of the clean form layout */
+@font-face{font-family:"Hand";src:url("fonts/PoorStory-Regular.woff2") format("woff2");font-weight:400 800;font-display:swap}
+.hand{font-family:"Hand","RxGothic",sans-serif!important;letter-spacing:-.01em!important}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.5px);background-size:22px 22px;background-attachment:local}
+#hello{font-family:"Hand","RxGothic",sans-serif;font-size:36px;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+#dateLbl{font-family:"Hand","RxGothic",sans-serif;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.card.tape{position:relative;overflow:visible!important;margin-top:18px}
+.card.tape::before{content:"";position:absolute;top:-11px;left:22px;width:92px;height:22px;background:color-mix(in srgb,var(--money) 38%,transparent);transform:rotate(-4deg);border-left:2px dashed color-mix(in srgb,var(--card) 70%,transparent);border-right:2px dashed color-mix(in srgb,var(--card) 70%,transparent);z-index:2}
+.card.tape.memo::before{background:color-mix(in srgb,var(--growth) 32%,transparent);left:auto;right:26px;transform:rotate(3deg)}
+.life.tape>.small:first-child{padding-right:120px}
+.life.tape{margin-top:52px}
+.mascot{position:absolute;right:6px;top:-70px;width:96px;z-index:3;pointer-events:none}
+.mascot img{width:96px;height:auto;display:block;filter:drop-shadow(0 2px 0 rgb(0 0 0/.08))}
+.mascot .bubble{position:absolute;right:94px;top:8px;white-space:nowrap;background:var(--card);border:1.5px solid var(--rx);padding:2px 10px 3px;font-size:17px;line-height:1.3;transform:rotate(-2deg)}
+.mascot .bubble::after{content:"";position:absolute;right:-7px;top:9px;width:10px;height:10px;background:var(--card);border-right:1.5px solid var(--rx);border-top:1.5px solid var(--rx);transform:rotate(45deg)}
+.mascot .bubble:empty{display:none}
+#cNote{font-family:"Hand","RxGothic",sans-serif;letter-spacing:-.01em;font-size:21px;line-height:32px;padding:4px 12px;background:var(--card) repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--work) 22%,transparent) 31px 32px);background-attachment:local;min-height:104px}
+.cta{position:relative;overflow:visible}
+.card>textarea,.card>input,.card>select{width:calc(100% - 28px)!important}
+.stamp{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-12deg);border:3px double #d83a2a;color:#d83a2a;border-radius:50%!important;width:76px;height:76px;display:grid;place-items:center;text-align:center;font-size:18px;font-weight:400;line-height:1.1;padding:6px;opacity:.9;background:color-mix(in srgb,#d83a2a 6%,transparent)}
+.cta.done .arr{display:none}
+.cta.done>div{padding-right:84px}
+li.diary{display:grid!important;grid-template-columns:4.4em minmax(0,1fr) auto;gap:10px;align-items:baseline}
+li.diary .dd{font-size:21px;font-weight:400}li.diary .dd small{font-size:15px;color:var(--mute)}
+li.diary .dn{font-size:19px;letter-spacing:-.01em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li.diary .ds{font-size:12px;white-space:nowrap}
+.toast{font-family:"Hand","RxGothic",sans-serif;font-size:19px;letter-spacing:-.01em}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]):not([data-theme=light]) .stamp{color:#ff7a5c;border-color:#ff7a5c}}
+:root[data-mode=dark] .stamp{color:#ff7a5c;border-color:#ff7a5c}
+</style>
 </head>
 <body>
 
@@ -230,8 +261,9 @@ body.isdemo .demo{display:block}
 <main class="wrap">
 <section class="view" id="v-home">
   <div id="homeAlert"></div>
-  <div class="card life">
+  <div class="card life tape">
     <div class="small">최근 2주 · 인생 균형</div>
+    <div class="mascot" aria-hidden="true"><span class="bubble hand" id="frogSay"></span><img id="frogImg" src="img/frog_happy.webp" alt=""></div>
     <div class="verdict" id="verdict">기록을 불러오는 중…</div>
     <div class="overall"><b id="overall">–</b><span class="mute">/ 100</span><span class="small" id="overallDelta" style="margin-left:6px"></span></div>
     <div class="small" id="swlsLine" style="margin-top:4px"></div>
@@ -278,7 +310,7 @@ label.l{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
   <div class="pane on" id="p-day">
     <div class="card" style="padding:12px 18px"><div class="row2" style="align-items:center"><span class="mute">기록할 날짜</span><input type="date" id="cDate"></div></div>
     <div id="dayForm"></div>
-    <div class="card"><label class="l" for="cNote" style="margin-top:0">한 줄 메모 <span class="small">잘된 일, 고마운 사람, 힘들었던 일</span></label><textarea id="cNote" placeholder="예: 동료 선생님이 커피 사줌. 3반 토론 수업 대성공"></textarea></div>
+    <div class="card tape memo"><label class="l" for="cNote" style="margin-top:0">오늘의 한 줄 <span class="small">잘된 일, 고마운 사람, 힘들었던 일</span></label><textarea id="cNote" placeholder="예: 동료 선생님이 커피 사줌. 3반 토론 수업 대성공"></textarea></div>
     <button class="save" id="cSave" type="button">오늘 기록 저장</button>
     <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>최근 기록</h3><span class="small"><b style="color:var(--health)">건강</b> <b style="color:var(--mind)">마음</b> <b style="color:var(--rel)">관계</b> <b style="color:var(--work)">일</b></span></div><ul class="list" id="recent" style="margin-top:6px"></ul></div>
   </div>
@@ -605,6 +637,7 @@ function render(){
   document.body.classList.toggle('isdemo',demo);
   const s=scores(0),p=scores(14),o=overallOf(s),po=overallOf(p),[v]=verdict(s);
   $('#verdict').textContent=v;$('#overall').textContent=rd(o);
+  {const fr=o==null?['wave','오늘부터 같이 기록해요']:o>=75?['happy','정말 잘하고 있어요!']:o>=60?['thumb','오늘도 수고했어요']:o>=45?['think','조금 쉬어가도 괜찮아요']:['wave','혼자 버티지 말아요'];$('#frogImg').src='img/frog_'+fr[0]+'.webp';$('#frogSay').textContent=fr[1]}
   $('#overallDelta').innerHTML=o!=null&&po!=null&&o!==po?`<span class="${o>po?'up':'down'}">2주 전보다 ${o>po?'▲':'▼'} ${Math.abs(o-po)}</span>`:'';
   $('#areas').innerHTML=AREAS.map(([k,n,c])=>{const d=s[k]!=null&&p[k]!=null?s[k]-p[k]:0;
     return `<button class="area" type="button" data-go="insight" style="--c:${c}"><span><i></i>${n}</span><span class="bar"><span style="width:${s[k]??0}%"></span></span><b class="num">${s[k]==null?'–':s[k]}</b><em class="${d>0?'up':d<0?'down':''}">${s[k]==null?'기록 없음':d?(d>0?'▲ ':'▼ ')+Math.abs(d):'—'}</em></button>`}).join('');
@@ -612,7 +645,7 @@ function render(){
   drawRadar(s,p);
   const t=S.checkins.find(c=>c.date===TODAY);
   $('#ctaToday').className='cta'+(t?' done':'');
-  $('#ctaToday').innerHTML=t?`<div><b>오늘 기록 완료</b><span>마음 ${rd(DAY.mind(t))} · 건강 ${rd(DAY.health(t))} · 관계 ${rd(DAY.rel(t))} · 일 ${rd(DAY.work(t))}</span></div><span class="arr">›</span>`:`<div><b>오늘 체크인하기</b><span>탭 몇 번, 30초면 끝나요</span></div><span class="arr">›</span>`;
+  $('#ctaToday').innerHTML=t?`<span class="stamp hand">참<br>잘했어요</span><div><b>오늘 기록 완료</b><span>마음 ${rd(DAY.mind(t))} · 건강 ${rd(DAY.health(t))} · 관계 ${rd(DAY.rel(t))} · 일 ${rd(DAY.work(t))}</span></div><span class="arr">›</span>`:`<div><b>오늘 체크인하기</b><span>탭 몇 번, 30초면 끝나요</span></div><span class="arr">›</span>`;
   $('#homeSignals').innerHTML=sigHTML(signals(s,p));
   // insight
   renderTests();renderInsight();showEngine();
@@ -661,7 +694,7 @@ function renderGrowth(){const g=data().growth,now=new Date(),ms=[];for(let k=5;k
   $('#catBars').innerHTML=CATS.map(([c,col])=>{const h=g.filter(x=>x.cat===c).reduce((a,x)=>a+(+x.hours||0),0);return h?bar(c.split('·')[0].replace(' 개선',''),h/tot*100,r1(h)+'h',col):''}).join('')||'<div class="mute">첫 성장 기록을 남겨보세요</div>';
   $('#growthList').innerHTML=[...g].sort((a,b)=>a.date<b.date?1:-1).slice(0,15).map(x=>`<li><span><span class="tag" style="--c:${catColor(x.cat)}">${esc(x.cat)}</span>${esc(x.title)}<br><span class="small">${esc(x.date.slice(5).replace('-','/'))} · ${esc(r1(+x.hours))}시간</span></span>${demo?'':`<button class="x" type="button" data-del="${esc(x.id)}" aria-label="삭제">×</button>`}</li>`).join('')||'<li class="mute">아직 없어요</li>'}
 
-function renderRecent(){$('#recent').innerHTML=checks().slice(-7).reverse().map(c=>`<li><span><b>${esc(c.date.slice(5).replace('-','/'))}</b> <span class="small">${esc(c.note||'')}</span></span><span class="small" style="white-space:nowrap">${AREAS.slice(0,4).map(([k,,col])=>`<b style="color:${col}">${rd(DAY[k](c))}</b>`).join(' ')}</span></li>`).join('')||'<li class="mute">아직 기록이 없어요</li>'}
+function renderRecent(){const W=['일','월','화','수','목','금','토'];$('#recent').innerHTML=checks().slice(-7).reverse().map(c=>`<li class="diary"><span class="dd hand">${+c.date.slice(5,7)}/${+c.date.slice(8)} <small>${W[parseD(c.date).getDay()]}</small></span><span class="dn hand">${esc(c.note||'—')}</span><span class="ds">${AREAS.slice(0,4).map(([k,n,col])=>`<b style="color:${col}" title="${n}">${rd(DAY[k](c))}</b>`).join(' ')}</span></li>`).join('')||'<li class="mute">아직 기록이 없어요</li>'}
 
 /* ---------- day form ---------- */
 const L5={good:['바닥','별로','보통','좋음','최고'],stress:['없음','약간','보통','높음','한계'],body:['아픔','피곤','보통','가뿐','최상']};
@@ -694,7 +727,7 @@ $('#cDate').addEventListener('change',()=>loadDraft($('#cDate').value||TODAY));
 $('#cSave').addEventListener('click',()=>{const d=$('#cDate').value||TODAY,touched=draft.people.length||draft._alone;
   if([draft.mood,draft.energy,draft.stress,draft.body,draft.rel,draft.teach,draft.exercise].every(v=>v==null)&&!touched){toast('하나 이상 골라주세요');return}
   const {_alone,id,...rest}=draft;const rec={...rest,people:(touched?draft.people:null),date:d,note:$('#cNote').value.trim().slice(0,300),ts:Date.now()};
-  put('checkins','c-'+d,rec);toast(d===TODAY?'오늘 기록 저장 완료':'기록 저장 완료');paintForm();if(hasRisk(rec.note))setTimeout(()=>openHelp('crisis'),500)});
+  put('checkins','c-'+d,rec);toast(d===TODAY?'참 잘했어요! 오늘 기록 저장 완료':'기록 저장 완료');paintForm();if(hasRisk(rec.note))setTimeout(()=>openHelp('crisis'),500)});
 
 /* ---------- storage ---------- */
 const LS='teacherme.v1',KEYLS='teacherme.gemini',MODLS='teacherme.gemmodel';
