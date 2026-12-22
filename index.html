@@ -500,15 +500,26 @@ details[open].card summary::after{content:"–"}
     <div class="row2"><div><label class="l" for="tName">이름</label><input type="text" id="tName" placeholder="예: 언니"></div><div><label class="l" for="tPhone">휴대폰 번호</label><input type="tel" id="tPhone" inputmode="tel" placeholder="010-0000-0000"></div></div>
     <button class="btn2" type="button" id="tSave">저장</button>
   </details>
-  <details class="card">
-    <summary>내 데이터 · 백업</summary>
-    <div class="small" style="margin-top:8px">모든 기록은 이 기기, 이 브라우저에만 있어요. 브라우저 데이터를 지우거나 기기를 바꾸면 사라지니 가끔 백업해두세요.</div>
-    <div class="row2"><button class="btn2" type="button" id="bkDown">백업 파일 저장</button><button class="btn2" type="button" id="bkCopy">백업 내용 복사</button></div>
-    <label class="l" for="bkFile">백업 파일 불러오기</label><input type="file" id="bkFile" accept=".json,application/json">
-    <label class="l" for="bkPaste">또는 백업 내용 붙여넣기</label><textarea id="bkPaste" placeholder='{"checkins":[...]}'></textarea>
-    <button class="btn2" type="button" id="bkLoad">붙여넣은 내용 불러오기</button>
-    <div class="small" id="bkStatus" style="margin-top:8px"></div>
-  </details>
+  <div class="card" id="saveCard">
+    <div class="sec"><h2>기록 저장 위치</h2><span class="small">어디에 어떻게 저장되나요</span></div>
+    <div class="savest" id="saveSt"></div>
+    <div class="row2" id="fsRow"><button class="btn2 pri" type="button" id="fsMake">내 폴더에 기록 파일 만들기</button><button class="btn2" type="button" id="fsOpen">기록·백업 파일 불러오기</button></div>
+    <div class="row2"><button class="btn2" type="button" id="bkDown">백업 파일 내려받기</button><button class="btn2" type="button" id="fsOff" hidden>폴더 저장 끄기</button></div>
+    <div class="small" id="bkStatus" role="status" style="margin:6px 14px 0"></div>
+    <ol class="saveguide">
+      <li><b>기록하면 먼저 이 브라우저 안에 저장돼요.</b> 인터넷이나 서버로는 보내지 않아요. 단, 브라우저의 '인터넷 사용 기록 삭제'에서 사이트 데이터를 지우면 함께 지워져요.</li>
+      <li><b>안드로이드 크롬 · PC 크롬/엣지</b>: '내 폴더에 기록 파일 만들기'를 한 번 누르고 저장할 곳을 고르세요. 예: 내 파일 › 문서(Documents). 그 뒤로는 기록할 때마다 그 파일에도 자동으로 저장돼요.</li>
+      <li>앱을 다시 열었을 때 '폴더 저장 다시 연결'이 보이면 한 번 눌러 허락해 주세요. 브라우저가 보안을 위해 가끔 다시 묻는 거예요.</li>
+      <li><b>아이폰 · 사파리 · 삼성 인터넷</b>: 폴더 자동 저장이 안 돼요. 1~2주에 한 번 '백업 파일 내려받기'를 눌러 '파일' 앱이나 내 폴더에 두세요. 오래되면 홈에서 알려드려요.</li>
+      <li><b>새 폰 · 다른 브라우저로 옮길 때</b>: 그 파일을 옮긴 뒤 '기록·백업 파일 불러오기'로 고르면 이어서 쓸 수 있어요. 같은 기록은 겹치지 않게 합쳐져요.</li>
+      <li>기록 파일에는 건강검진·검사 결과가 들어 있어요. 학교 공유 드라이브나 단체방 말고 나만 보는 폴더에 두세요.</li>
+    </ol>
+    <details class="sub2"><summary>파일 없이 옮기기 (내용 복사·붙여넣기)</summary>
+      <div class="row2"><button class="btn2" type="button" id="bkCopy">백업 내용 복사</button><button class="btn2" type="button" id="bkLoad">붙여넣은 내용 불러오기</button></div>
+      <label class="l" for="bkPaste">백업 내용 붙여넣기</label><textarea id="bkPaste" placeholder='{"checkins":[...]}'></textarea>
+      <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    </details>
+  </div>
 </section>
 </main>
 
@@ -732,7 +743,7 @@ $('#cSave').addEventListener('click',()=>{const d=$('#cDate').value||TODAY,touch
 /* ---------- storage ---------- */
 const LS='teacherme.v1',KEYLS='teacherme.gemini',MODLS='teacherme.gemmodel';
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&typeof v==='object')S={checkins:v.checkins||[],money:v.money||[],growth:v.growth||[],tests:v.tests||[],checkups:v.checkups||[],txkeys:v.txkeys||{}}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch(e){toast('이 브라우저에서는 저장이 막혀 있어요');return false}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S));if(typeof fsQueue==='function')fsQueue();return true}catch(e){toast('이 브라우저에서는 저장이 막혀 있어요');return false}}
 function refreshDemo(){demo=!(S.checkins.length||S.money.length||S.growth.length||S.tests.length||S.checkups.length)}
 function put(kind,id,obj){const arr=S[kind],i=arr.findIndex(x=>x.id===id);obj={...obj,id};i>=0?arr[i]=obj:arr.push(obj);lsSave();refreshDemo();render()}
 function del(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);lsSave();refreshDemo();render()}
@@ -747,21 +758,56 @@ $('#fGrowth').addEventListener('submit',e=>{e.preventDefault();const t=$('#gTitl
   put('growth','g'+Date.now(),{date:$('#gDate').value||TODAY,cat:gCat,title:t.slice(0,120),hours:+$('#gHours').value||0,note:$('#gNote').value.trim().slice(0,400),ts:Date.now()});$('#gTitle').value='';$('#gNote').value='';toast('성장 기록 추가')});
 $('#growthList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){del('growth',b.dataset.del);toast('삭제했어요')}});
 
-/* ---------- backup ---------- */
+/* ---------- backup & folder file ---------- */
 const bk=t=>$('#bkStatus').textContent=t;
+const BKK='teacherme.bk',FSN='나의교사리포트_기록.json';
 const backupText=()=>JSON.stringify({app:'teacher-report',version:2,exported:new Date().toISOString(),...S},null,1);
+const lastBk=()=>{try{return +localStorage.getItem(BKK)||0}catch(e){return 0}},markBk=()=>{try{localStorage.setItem(BKK,String(Date.now()))}catch(e){}};
+const FS_OK='showSaveFilePicker' in window&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname);
+let fsH=null,fsState='none',fsLast=0,fsT=0,persisted=null;
+const idb=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open('teacherme-fs',1);o.onupgradeneeded=()=>o.result.createObjectStore('h');o.onerror=()=>rej(o.error);
+  o.onsuccess=()=>{try{const tx=o.result.transaction('h',mode),st=tx.objectStore('h'),r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)}catch(e){rej(e)}}});
+async function fsWrite(){if(!fsH)return false;try{const w=await fsH.createWritable();await w.write(backupText());await w.close();fsLast=Date.now();fsState='on';markBk();return true}catch(e){fsState=e&&e.name==='NotAllowedError'?'ask':'err';return false}finally{paintSave()}}
+function fsQueue(){if(fsH&&fsState==='on'){clearTimeout(fsT);fsT=setTimeout(fsWrite,700)}}
+async function fsInit(){if(navigator.storage?.persisted)persisted=await navigator.storage.persisted().catch(()=>null);
+  if(FS_OK){try{fsH=await idb('readonly',st=>st.get('file'))}catch(e){}
+    if(fsH){const p=await fsH.queryPermission({mode:'readwrite'}).catch(()=>'denied');fsState=p==='granted'?'on':'ask';if(fsState==='on')fsWrite()}}
+  paintSave();render()}
+const fmtAgo=t=>{if(!t)return '없음';const d=Math.floor((Date.now()-t)/864e5);const dt=new Date(t);return (d<1?'오늘 ':d<2?'어제 ':d+'일 전 ')+`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`};
+function paintSave(){const el=$('#saveSt');if(!el)return;
+  const fsTxt=!FS_OK?(/claude/.test(location.hostname)?'<span class="no">Claude 앱 안에서는 안 돼요. 깃허브 주소로 열면 쓸 수 있어요</span>':'<span class="no">이 브라우저는 지원하지 않아요. 백업 파일을 내려받아 두세요</span>')
+    :fsState==='on'?`<span class="ok">켜짐</span> · ${esc(fsH?.name||FSN)} · 마지막 저장 ${fmtAgo(fsLast)}`
+    :fsState==='ask'?`<span class="warn">다시 연결이 필요해요</span> · ${esc(fsH?.name||FSN)}`
+    :fsState==='err'?'<span class="warn">파일에 쓰지 못했어요</span> · 파일을 옮겼거나 지웠다면 새로 만들어 주세요':'<span class="no">아직 안 만들었어요</span>';
+  el.innerHTML=`<div><b>이 브라우저</b><span><span class="ok">자동 저장 중</span>${persisted===true?' · 브라우저가 임의로 지우지 않도록 보호됨':''}</span></div><div><b>내 폴더 파일</b><span>${fsTxt}</span></div><div><b>마지막 백업</b><span>${fmtAgo(lastBk())}</span></div>`;
+  $('#fsMake').hidden=!FS_OK;$('#fsMake').textContent=fsState==='ask'?'폴더 저장 다시 연결':fsH?'다른 파일로 바꾸기':'내 폴더에 기록 파일 만들기';$('#fsOff').hidden=!fsH}
+$('#fsMake').addEventListener('click',async()=>{
+  if(fsH&&fsState==='ask'){const p=await fsH.requestPermission({mode:'readwrite'}).catch(()=>'denied');if(p==='granted'){fsState='on';if(await fsWrite())bk('다시 연결했어요. 이제 기록할 때마다 파일에도 저장돼요.')}else bk('허락하지 않아서 폴더 저장은 잠시 멈춰 있어요.');paintSave();render();return}
+  try{const h=await showSaveFilePicker({suggestedName:FSN,startIn:'documents',id:'teacherme',types:[{description:'나의 교사 리포트 기록',accept:{'application/json':['.json']}}]});
+    fsH=h;fsState='on';try{await idb('readwrite',st=>st.put(h,'file'))}catch(e){}
+    if(await fsWrite())bk(`'${h.name}' 파일을 만들었어요. 이제 기록할 때마다 이 파일에도 자동으로 저장돼요.`);
+    if(navigator.storage?.persist)persisted=await navigator.storage.persist().catch(()=>persisted);paintSave();render()}
+  catch(e){if(e&&e.name!=='AbortError')bk('여기서는 폴더에 저장할 수 없어요. 대신 백업 파일을 내려받아 두세요.')}});
+$('#fsOff').addEventListener('click',async()=>{fsH=null;fsState='none';try{await idb('readwrite',st=>st.delete('file'))}catch(e){}bk('폴더 저장을 껐어요. 만들어 둔 파일은 그대로 남아 있어요.');paintSave();render()});
+$('#fsOpen').addEventListener('click',async()=>{if('showOpenFilePicker' in window&&FS_OK){try{const [h]=await showOpenFilePicker({id:'teacherme',types:[{description:'기록·백업 파일',accept:{'application/json':['.json']}}]});importText(await (await h.getFile()).text());return}catch(e){if(e&&e.name==='AbortError')return}}$('#bkFile').click()});
 $('#bkDown').addEventListener('click',async()=>{const fn='teacher-report-backup-'+TODAY+'.json';
   let dl=null;try{dl=self.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null}catch(e){}
-  if(dl){try{await dl.save({filename:fn,data:backupText()});bk('백업 파일을 저장했어요.')}catch(e){bk('저장이 취소됐어요. "백업 내용 복사"도 쓸 수 있어요.')}return}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();bk('백업 파일을 저장했어요.')}catch(e){bk('여기서는 파일 저장이 막혀 있어요. "백업 내용 복사"를 쓰세요.')}});
-$('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());bk('복사했어요. 메모 앱 등에 붙여넣어 보관하세요.')}catch(e){$('#bkPaste').value=backupText();bk('자동 복사가 막혀서 아래 칸에 넣어뒀어요.')}});
+  if(dl){try{await dl.save({filename:fn,data:backupText()});markBk();bk('백업 파일을 저장했어요.')}catch(e){bk('저장이 취소됐어요. "백업 내용 복사"도 쓸 수 있어요.')}paintSave();render();return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();markBk();bk(`'${fn}'을 내려받았어요. 보통 내 파일 › 다운로드(Download) 폴더에 있어요.`)}catch(e){bk('여기서는 파일 저장이 막혀 있어요. "백업 내용 복사"를 쓰세요.')}paintSave();render()});
+$('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupText());markBk();bk('복사했어요. 메모 앱 등에 붙여넣어 보관하세요.')}catch(e){$('#bkPaste').value=backupText();bk('자동 복사가 막혀서 아래 칸에 넣어뒀어요.')}paintSave()});
 function importText(txt){try{const v=JSON.parse(txt);if(!v||!Array.isArray(v.checkins))throw 0;
   const merge=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));(b||[]).forEach(x=>x&&x.id&&m.set(String(x.id),x));return [...m.values()]};
   S={checkins:merge(S.checkins,v.checkins),money:merge(S.money,v.money),growth:merge(S.growth,v.growth),tests:merge(S.tests,v.tests),checkups:merge(S.checkups,v.checkups),txkeys:{...(v.txkeys||{}),...(S.txkeys||{})}};lsSave();refreshDemo();loadDraft($('#cDate').value||TODAY);render();
-  bk(`불러왔어요: 체크인 ${S.checkins.length}개, 돈 ${S.money.length}개월, 성장 ${S.growth.length}개, 검사 ${S.tests.length}개, 검진 ${S.checkups.length}개`)}catch(e){bk('백업 형식이 아니에요.')}}
+  bk(`불러왔어요: 체크인 ${S.checkins.length}개, 돈 ${S.money.length}개월, 성장 ${S.growth.length}개, 검사 ${S.tests.length}개, 검진 ${S.checkups.length}개`)}catch(e){bk('기록·백업 파일 형식이 아니에요.')}}
 $('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(importText);e.target.value=''});
-$('#bkLoad').addEventListener('click',()=>{const t=$('#bkPaste').value.trim();if(t)importText(t)});
-
+$('#bkLoad').addEventListener('click',()=>{const t=$('#bkPaste').value.trim();if(t)importText(t);else{$('#bkPaste').focus();bk('먼저 아래 칸에 백업 내용을 붙여넣어 주세요.')}});
+function saveNudge(){if(demo)return '';if(fsState==='ask')return `<button class="alert save" type="button" data-save="ask"><b>폴더 저장이 잠시 멈췄어요</b><span>눌러서 다시 연결하기 ›</span></button>`;
+  if(fsState==='on')return '';const d=lastBk()?Math.floor((Date.now()-lastBk())/864e5):null;
+  if(d===null)return `<button class="alert save" type="button" data-save="go"><b>기록이 아직 이 브라우저에만 있어요</b><span>${FS_OK?'내 폴더에 기록 파일 만들기':'백업 파일 내려받기'} ›</span></button>`;
+  return d>=14?`<button class="alert save" type="button" data-save="go"><b>마지막 백업이 ${d}일 전이에요</b><span>${FS_OK?'내 폴더에 자동 저장 켜기':'백업 파일 내려받기'} ›</span></button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;
+  if(b.dataset.save==='ask'){$('#fsMake').click();return}
+  location.hash='coach';setTimeout(()=>{$('#saveCard').scrollIntoView({behavior:'smooth',block:'start'})},720)});
 /* ---------- coach ---------- */
 const CHIPS=['나 인생 잘 살고 있어?','검사 결과 해석해줘','가장 먼저 챙길 영역은?','번아웃 신호 있어?','인간관계 괜찮아?','요즘 너무 지쳐'];
 $('#coachChips').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
@@ -1383,6 +1429,7 @@ function layout(){const pc=PCQ.matches;
     for(let i=0;i<it.length;){const a=it[i],b=it[i+1];if(fixed(a)||!b||fixed(b)||h[i]<4||h[i+1]<4||Math.min(h[i],h[i+1])/Math.max(h[i],h[i+1])<.68){a.classList.add('full');i++}else i+=2}});
   twoCol($('#ckBox'),pc);twoCol($('#testList'),pc)}
 {const _f=render;render=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderInsight;renderInsight=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderTests;renderTests=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderCheckup;renderCheckup=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=setPane;setPane=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=setIpane;setIpane=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderGrowth;renderGrowth=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderMoney;renderMoney=function(...a){const r=_f.apply(this,a);layout();return r}}
+{const _r=render;render=function(...a){const r=_r.apply(this,a);const ha=$('#homeAlert');if(ha&&typeof saveNudge==='function'){const n=saveNudge();if(n)ha.insertAdjacentHTML('afterbegin',n)}return r}}
 let layT=0;addEventListener('resize',()=>{clearTimeout(layT);layT=setTimeout(layout,120)});document.fonts&&document.fonts.ready.then(layout);
 /* ---------- reload safety (Claude preview) ---------- */
 const H=window.claude?.hot;
@@ -1399,7 +1446,7 @@ const hr=new Date().getHours();
 $('#hello').textContent=hr<11?'좋은 아침이에요':hr<17?'오늘도 수고 많아요':'오늘 하루 어땠어요?';
 $('#dateLbl').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
 $('#cDate').value=TODAY;$('#gDate').value=TODAY;
-buildForm();lsLoad();refreshDemo();loadDraft(TODAY);render();
+buildForm();lsLoad();refreshDemo();loadDraft(TODAY);render();fsInit();
 const start=d=>{if(d&&d.draft){draft=d.draft;$('#cNote').value=d.note||'';if(d.date)$('#cDate').value=d.date;paintForm()}show()};
 H?.ready?H.ready(start):start(H?.data??{});
 }
@@ -1547,5 +1594,19 @@ html{background:var(--desk)}
  #v-home.on>#homeAlert,#v-home.on>#ctaToday,#v-home.on>.card:not(.life){margin:0 0 12px!important}
  #v-home.on>.life{margin:52px 0 12px!important}
 }
+</style><style>
+.savest{margin:4px 14px 8px;border:1px solid var(--line)}
+.savest>div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:9px 10px;border-top:1px dashed var(--line);font-size:14px;align-items:baseline}
+.savest>div:first-child{border-top:0}
+.savest b{font-weight:600;color:var(--mute);font-size:13px}
+.savest .ok{color:var(--growth);font-weight:700}.savest .warn{color:var(--money);font-weight:700}.savest .no{color:var(--mute)}
+.btn2.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.saveguide{margin:12px 14px 4px;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.saveguide li{margin:0 0 7px;word-break:keep-all}.saveguide b{font-weight:700}
+details.sub2{margin:6px 14px 14px;border-top:1px solid var(--line);padding-top:8px}
+details.sub2 summary{cursor:pointer;font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center}
+details.sub2 .row2{margin:6px 0}
+details.sub2 textarea{width:100%}
+.alert.save{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--money)!important}.alert.save span{color:var(--money)!important}
 </style></body>
 </html>
