@@ -657,7 +657,7 @@ function render(){
 }
 const bar=(l,pct,v,c)=>`<div class="r"><span>${esc(l)}</span><div class="t"><span style="width:${Math.max(0,Math.min(100,pct))}%;background:${c}"></span></div><span class="v">${esc(v)}</span></div>`;
 
-function drawRadar(s,p){const svg=$('#radar'),W=svg.clientWidth||320,H=330,cx=W/2,cy=H/2-6,R=Math.min(W/2-46,112);
+function drawRadar(s,p){const svg=$('#radar'),W=svg.clientWidth||320,H=svg.clientHeight||330,cx=W/2,cy=H/2-6,R=Math.max(40,Math.min(W/2-46,H/2-52,112));
   const pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return [cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100]};
   let g='';[25,50,75,100].forEach(v=>g+=`<polygon points="${AREAS.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="${v===100?1.5:1}"/>`);
   AREAS.forEach((_,i)=>{const [x,y]=pt(i,100);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
@@ -1520,5 +1520,32 @@ html{background:var(--desk)}
 .rx b{white-space:normal!important;word-break:keep-all}
 .btn2{padding:6px 8px;line-height:1.3;word-break:keep-all}
 @media (min-width:1000px){#dayForm .chips[data-multi]{grid-template-columns:repeat(6,minmax(0,1fr))}#coachChips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style>
+/* nothing spills out of its box */
+.card>.btn2,.card>.save,.card>label.btn2,.card>button:not(.area){width:calc(100% - 28px)!important;max-width:calc(100% - 28px)}
+.area{grid-template-columns:3.3em minmax(24px,1fr) 2.6em 3.4em!important;gap:8px!important}
+.area span:first-child,.area em,.area b{white-space:nowrap}
+.life{container-type:inline-size}
+@media (min-width:1000px){
+ .life{display:block}
+ .life>#radar{height:330px;margin:6px auto 0}
+ .life>#areas{margin-top:8px}
+ @container (min-width:520px){
+  .life>#radar{float:left;width:52%;height:350px;margin:10px 0 0}
+  .life>#areas{margin:10px 0 0 55%}
+  .life::after{content:"";display:block;clear:both}
+ }
+}
+</style><style>
+@media (min-width:1000px){
+ .life>#areas{margin:8px 14px 0!important}
+ @container (min-width:520px){.life>#areas{margin:10px 14px 0 55%!important}.life>#radar{margin-left:6px!important}}
+}
+@media (min-width:1000px) and (max-width:1199px){
+ #v-home.on{display:block!important}
+ #v-home.on>.pghead{margin-bottom:14px}
+ #v-home.on>#homeAlert,#v-home.on>#ctaToday,#v-home.on>.card:not(.life){margin:0 0 12px!important}
+ #v-home.on>.life{margin:52px 0 12px!important}
+}
 </style></body>
 </html>
