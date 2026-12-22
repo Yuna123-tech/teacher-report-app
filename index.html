@@ -1432,5 +1432,22 @@ nav.tab button[aria-current=page]{background:var(--bg)!important;color:var(--ink
 }
 .subnav{background:var(--bg)}
 </style>
-</body>
+<style>
+/* clean pen: replace handwriting with crisp gothic, keep the notebook layout */
+.hand,#hello,#dateLbl,#cNote,.mascot .bubble,.stamp,li.diary .dd,li.diary .dn,.toast,.pghead b,.pghead span,.pgnum,nav.tab button,nav.tab::before{font-family:"RxGothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important;letter-spacing:-.02em!important}
+#hello{font-size:26px;font-weight:700;line-height:1.25}
+#dateLbl{font-size:14px;color:var(--mute)}
+#cNote{font-size:16px;line-height:32px}
+.mascot .bubble{font-size:13px;font-weight:600;padding:4px 10px}
+.stamp{font-size:14px!important;font-weight:700!important}
+li.diary .dd{font-size:15px;font-weight:700}li.diary .dd small{font-size:12px;font-weight:400}
+li.diary .dn{font-size:14.5px}
+.toast{font-size:15px}
+.pghead b{font-size:18px;font-weight:700}
+.pghead span{font-size:12.5px;font-feature-settings:"tnum"}
+.pgnum{font-size:12px;letter-spacing:.1em!important}
+nav.tab button{font-size:12.5px!important;font-weight:600!important}
+nav.tab button[aria-current=page]{font-weight:700!important}
+@media (min-width:1000px){nav.tab button{font-size:15px!important}nav.tab::before{font-size:17px!important;font-weight:700!important}}
+</style></body>
 </html>
