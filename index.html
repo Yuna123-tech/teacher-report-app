@@ -1351,7 +1351,8 @@ function show(){const h=location.hash.slice(1),id=TABS.some(t=>t[0]===h)?h:'home
     main.style.perspectiveOrigin=`50% ${Math.max(0,innerHeight/2-mt2)}px`;
     if(!fwd){nv.style.transformOrigin=`left ${Math.max(0,innerHeight/2-mt2)}px`;nv.classList.add('entering')}
     clearTimeout(turnT);turnT=setTimeout(()=>{old.classList.remove('on','leaving','fwd','back');old.style.cssText='';nv.classList.remove('entering');nv.style.transformOrigin=''},680)}
-  if(id==='insight'||id==='tests'){drawSparks();drawMini()}}
+  if(id==='insight'||id==='tests'){drawSparks();drawMini()}
+  if(typeof layout==='function')layout()}
 /* swipe to turn pages (phone) */
 (()=>{let x0=0,y0=0,t0=0,ok=false;const m=$('main.wrap');
   m.addEventListener('touchstart',e=>{const t=e.touches[0],el=e.target;ok=e.touches.length===1&&!el.closest('input,textarea,select,canvas,.subnav,.seg,[data-noswipe]')&&![...function*(){for(let n=el;n&&n!==m;n=n.parentElement)yield n}()].some(n=>n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX));x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
@@ -1365,6 +1366,24 @@ addEventListener('hashchange',show);
 new ResizeObserver(()=>{const s=scores(0),p=scores(14);drawRadar(s,p)}).observe($('#radar'));
 const spRO=new ResizeObserver(()=>drawSparks());spRO.observe($('#v-insight'));
 
+
+/* ---------- tidy layout (PC): pair similar-height cards in equal rows ---------- */
+const PCQ=matchMedia('(min-width:1000px)'),LAYS=['#p-day','#p-growth','#ip-sum','#ip-health','#ip-mind','#ip-rel','#ip-work','#ip-money','#ip-growth','#ip-pat'];
+function layItems(box){const out=[];for(const c of box.children){if(c.matches('style,script,.pghead,.pgnum'))continue;if(c.matches('#dayForm,[id^=ar-]'))out.push(...c.children);else out.push(c)}return out}
+function twoCol(box,pc){if(!box)return;box.querySelectorAll(':scope>.clone').forEach(x=>x.remove());const kids=[...box.children];kids.forEach(k=>{k.style.gridRow='';k.style.gridColumn=''});
+  box.classList.toggle('twocol',pc);if(!pc)return;const head=kids.find(k=>k.classList.contains('thead')),rows=kids.filter(k=>k.classList.contains('tbl')&&!k.classList.contains('thead'));
+  if(rows.length<6){box.classList.remove('twocol');return}const pre=kids.filter(k=>!k.classList.contains('tbl')&&kids.indexOf(k)<kids.indexOf(rows[0])),post=kids.filter(k=>!k.classList.contains('tbl')&&kids.indexOf(k)>kids.indexOf(rows[0])),R=Math.ceil(rows.length/2);
+  let r=1;pre.forEach(k=>{k.style.gridColumn='1/-1';k.style.gridRow=String(r++)});
+  if(head){head.style.gridColumn='1';head.style.gridRow=String(r);const c=head.cloneNode(true);c.classList.add('clone');c.setAttribute('aria-hidden','true');c.style.gridColumn='2';c.style.gridRow=String(r);box.append(c);r++}
+  rows.forEach((k,i)=>{k.style.gridColumn=i<R?'1':'2';k.style.gridRow=String(r+(i%R))});r+=R;post.forEach(k=>{k.style.gridColumn='1/-1';k.style.gridRow=String(r++)})}
+function layout(){const pc=PCQ.matches;
+  LAYS.forEach(sel=>{const box=$(sel);if(!box)return;box.classList.toggle('lay',pc);const it=[...layItems(box)];it.forEach(e=>e.classList.remove('full'));if(!pc||!box.offsetParent)return;
+    box.classList.add('measuring');const h=it.map(e=>e.getBoundingClientRect().height);box.classList.remove('measuring');
+    const fixed=e=>e.matches('.save,.seg,[data-full]')||(sel==='#p-day'&&e===it[0]);
+    for(let i=0;i<it.length;){const a=it[i],b=it[i+1];if(fixed(a)||!b||fixed(b)||h[i]<4||h[i+1]<4||Math.min(h[i],h[i+1])/Math.max(h[i],h[i+1])<.68){a.classList.add('full');i++}else i+=2}});
+  twoCol($('#ckBox'),pc);twoCol($('#testList'),pc)}
+{const _f=render;render=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderInsight;renderInsight=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderTests;renderTests=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderCheckup;renderCheckup=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=setPane;setPane=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=setIpane;setIpane=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderGrowth;renderGrowth=function(...a){const r=_f.apply(this,a);layout();return r}}{const _f=renderMoney;renderMoney=function(...a){const r=_f.apply(this,a);layout();return r}}
+let layT=0;addEventListener('resize',()=>{clearTimeout(layT);layT=setTimeout(layout,120)});document.fonts&&document.fonts.ready.then(layout);
 /* ---------- reload safety (Claude preview) ---------- */
 const H=window.claude?.hot;
 function snap(){H?.snapshot?.(()=>({draft,note:$('#cNote').value,date:$('#cDate').value,hash:location.hash}))}
@@ -1449,5 +1468,57 @@ li.diary .dn{font-size:14.5px}
 nav.tab button{font-size:12.5px!important;font-weight:600!important}
 nav.tab button[aria-current=page]{font-weight:700!important}
 @media (min-width:1000px){nav.tab button{font-size:15px!important}nav.tab::before{font-size:17px!important;font-weight:700!important}}
+</style><style>
+/* ===== tidy layout: equal-height rows on PC, aligned edges everywhere ===== */
+html{background:var(--desk)}
+@media (min-width:1000px){
+ .view.on{display:block!important}
+ #v-log .seg,#v-log .pane.on{max-width:none!important}
+ .lay.on{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-items:stretch}
+ .lay>*,.lay>#dayForm>*,.lay>[id^=ar-]>*{margin:0!important}
+ .lay>#dayForm,.lay>[id^=ar-]{display:contents}
+ .lay>.full,.lay>#dayForm>.full,.lay>[id^=ar-]>.full{grid-column:1/-1}
+ .lay.measuring{align-items:start}
+ #p-day.lay>.save{grid-column:1/-1;position:sticky;bottom:16px!important}
+ /* home: life card left, three stacked right, bottoms aligned */
+ #v-home.on{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:0;align-items:stretch}
+ #v-home.on>.pghead,#v-home.on>.pgnum{grid-column:1/-1}
+ #v-home.on>.pghead{grid-row:1;margin-bottom:64px}
+ #v-home.on>.life{grid-column:1;grid-row:2/5;margin:0!important;align-self:stretch}
+ #v-home.on>#homeAlert{grid-column:2;grid-row:2;margin:0 0 12px}
+ #v-home.on>#homeAlert:empty{display:none}
+ #v-home.on>#ctaToday{grid-column:2;grid-row:3;margin:0 0 12px;align-self:start}
+ #v-home.on>.card:not(.life){grid-column:2;grid-row:4;margin:0}
+ #v-home.on{grid-template-rows:auto auto auto 1fr auto}
+ #v-home.on>.pgnum{grid-row:5}
+ .life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-content:start}
+ .life>*{grid-column:1/-1}
+ .life>#radar{grid-column:1;height:300px;margin:8px 0 0}
+ .life>#areas{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center;margin:8px 0 0}
+ /* money: auto-import left (stretches), manual entry right */
+ #p-money.on{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:14px 16px}
+ #p-money>*{margin:0!important}
+ #p-money>.card:first-child{grid-column:1;grid-row:1}
+ #p-money>details{grid-column:1;grid-row:2}
+ #p-money>#fMoney{grid-column:2;grid-row:1/3}
+ /* tests & coach: full-width cards, long lists in two columns inside */
+ #v-tests>.card,#v-coach>.card{margin-bottom:14px}
+ .twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+ .twocol>.thead.clone{display:grid}
+ .rxdoc{columns:2;column-gap:32px;column-rule:1px solid var(--line)}
+ .rxdoc>.rx{column-span:all;margin-bottom:12px}
+ .rxdoc h4{break-after:avoid}.rxdoc .tbl,.rxdoc li,.rxdoc p{break-inside:avoid}
+}
+</style><style>
+/* even button grids, no orphan buttons, Korean words never split */
+#dayForm .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#dayForm .chips[data-multi]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dayForm .chips button{padding:0 4px;white-space:nowrap}
+#coachChips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#coachChips button{width:100%;white-space:normal;word-break:keep-all;text-align:center;line-height:1.3;padding:8px 6px;min-height:44px;margin:0}
+.tbl b,.tbl span,.sec h2,.q,.verdict,.rxdoc p,.rxdoc li{word-break:keep-all;overflow-wrap:anywhere}
+.rx b{white-space:normal!important;word-break:keep-all}
+.btn2{padding:6px 8px;line-height:1.3;word-break:keep-all}
+@media (min-width:1000px){#dayForm .chips[data-multi]{grid-template-columns:repeat(6,minmax(0,1fr))}#coachChips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></body>
 </html>
